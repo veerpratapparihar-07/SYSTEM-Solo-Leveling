@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="THE SYSTEM" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23050914'/><polygon points='256,48 444,152 444,360 256,464 68,360 68,152' fill='none' stroke='%2338bdf8' stroke-width='22'/><path d='M328,170 L198,170 L168,228 L344,284 L314,342 L184,342' fill='none' stroke='%2364d2ff' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>THE SYSTEM — Solo Leveling iOS Liquid Glass Edition</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Firebase SDK (Auth + Cloud Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Exo+2:wght@400;600;800&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    input, select, textarea {
+      user-select: text;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Atmospheric iOS Wallpaper Orbs behind Liquid Glass */
+    @keyframes floatOrbA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.12); }
+    }
+    @keyframes floatOrbB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-35px, -25px) scale(1.08); }
+    }
+    .orb-a { animation: floatOrbA 18s ease-in-out infinite; }
+    .orb-b { animation: floatOrbB 22s ease-in-out infinite; }
+
+    @keyframes iosSheetIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ios-card-enter {
+      animation: iosSheetIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes iosIslandPop {
+      0% { opacity: 0; transform: translate(-50%, -14px) scale(0.88); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .ios-island-anim {
+      animation: iosIslandPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bannerSweep {
+      0% { opacity: 0; transform: scale(0.92); filter: blur(8px); }
+      18% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      82% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.03); filter: blur(8px); }
+    }
+    .cinematic-banner {
+      animation: bannerSweep 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .scanlines::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 0, 0, 0.16) 50%,
+        rgba(0, 0, 0, 0.16)
+      );
+      background-size: 100% 4px;
+    }
+
+    .ios-press {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .ios-press:active {
+      transform: scale(0.96);
+    }
+
+    /* Physical Journal Paper Textures */
+    .paper-lined-dark {
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(255,255,255,0.08) 28px);
+      background-position: 0 6px;
+    }
+    .paper-lined-light {
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(15,23,42,0.09) 28px);
+      background-position: 0 6px;
+    }
+    .paper-dotted-dark {
+      background-image: radial-gradient(rgba(255,255,255,0.16) 1.1px, transparent 1.1px);
+      background-size: 20px 20px;
+    }
+    .paper-dotted-light {
+      background-image: radial-gradient(rgba(15,23,42,0.16) 1.1px, transparent 1.1px);
+      background-size: 20px 20px;
+    }
+    .paper-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .paper-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(15,23,42,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15,23,42,0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-[#050914] text-slate-50">
+  <div id="app-root"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // --- HTML ESCAPER ---
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // --- 12 COLOR PRESETS TUNED FOR APPLE LIQUID GLASS ---
+      const COLOR_PRESETS = {
+        classicCyan: { name: "Sapphire", primary: "#38bdf8", secondary: "#0a84ff", accent: "#64d2ff", bg: "#050914", lightBg: "#eef5ff", danger: "#ff453a" },
+        shadowMonarch: { name: "Shadow Violet", primary: "#bf5af2", secondary: "#5e5ce6", accent: "#da8fff", bg: "#090514", lightBg: "#f5f0ff", danger: "#ff375f" },
+        bloodPenalty: { name: "Crimson", primary: "#ff375f", secondary: "#ff453a", accent: "#ff6482", bg: "#140509", lightBg: "#fff1f2", danger: "#ff453a" },
+        nationalGold: { name: "Gold", primary: "#ffd60a", secondary: "#ff9f0a", accent: "#ffe66d", bg: "#120d04", lightBg: "#fffbeb", danger: "#ff453a" },
+        worldTree: { name: "Emerald", primary: "#30d158", secondary: "#34c759", accent: "#6ee7b7", bg: "#04110b", lightBg: "#ecfdf5", danger: "#ff453a" },
+        kamishWrath: { name: "Solar Orange", primary: "#ff9f0a", secondary: "#ff453a", accent: "#ffd60a", bg: "#140804", lightBg: "#fff7ed", danger: "#ff453a" },
+        beruAbyss: { name: "Teal", primary: "#40c8e0", secondary: "#0a84ff", accent: "#a7f3d0", bg: "#040e12", lightBg: "#f0fdfa", danger: "#ff375f" },
+        architectVoid: { name: "Graphite", primary: "#f8fafc", secondary: "#94a3b8", accent: "#64d2ff", bg: "#07090e", lightBg: "#f8fafc", danger: "#ff453a" }
+      };
+
+      const FONT_OPTIONS = [
+        { id: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif', name: "Apple System" },
+        { id: "'Inter', -apple-system, sans-serif", name: "Inter" },
+        { id: "'Rajdhani', sans-serif", name: "Rajdhani" },
+        { id: "'Orbitron', sans-serif", name: "Orbitron" },
+        { id: "'Chakra Petch', sans-serif", name: "Chakra Petch" },
+        { id: "'Share Tech Mono', monospace", name: "Share Tech Mono" },
+        { id: "'Cinzel Decorative', serif", name: "Cinzel" },
+        { id: "'Exo 2', sans-serif", name: "Exo 2" }
+      ];
+
+      const AI_QUEST_TEMPLATES = [
+        { title: "Shadow Sprint Interval", target: 20, unit: "min", xp: 300, gold: 900 },
+        { title: "Deep Focus Dungeon Code/Study", target: 90, unit: "min", xp: 450, gold: 1500 },
+        { title: "Core Mobility & Plank Hold", target: 5, unit: "min", xp: 200, gold: 600 },
+        { title: "Hydration Mana Replenish", target: 8, unit: "glasses", xp: 150, gold: 400 },
+        { title: "Zero Social Media Distraction", target: 4, unit: "hrs", xp: 350, gold: 1100 }
+      ];
+
+      const DEFAULT_STATE = {
+        hunter: {
+          name: "SUNG JIN-WOO",
+          job: "NONE",
+          title: "The Weakest Hunter of All Mankind",
+          rank: "E-RANK",
+          level: 1,
+          xp: 0,
+          gold: 0,
+          hp: 100,
+          maxHp: 100,
+          mp: 10,
+          maxMp: 10,
+          fatigue: 0,
+          ap: 0,
+          streak: 0,
+          avatarUrl: "data:image/jpeg;base64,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",
+          stats: [
+            { id: "str", name: "STR (Strength)", val: 0, desc: "Physical raw output & lifting power" },
+            { id: "agi", name: "AGI (Agility)", val: 0, desc: "Speed, reflexes, and evasion" },
+            { id: "vit", name: "VIT (Vitality)", val: 0, desc: "Stamina, health defense & recovery" },
+            { id: "int", name: "INT (Intelligence)", val: 0, desc: "Mana capacity & shadow army limit" },
+            { id: "per", name: "PER (Sense)", val: 0, desc: "Awareness, focus & crit detection" }
+          ]
+        },
+        quests: [
+          { id: "q1", title: "Push-ups", target: 100, current: 0, unit: "reps", xp: 150, gold: 500 },
+          { id: "q2", title: "Sit-ups", target: 100, current: 0, unit: "reps", xp: 150, gold: 500 },
+          { id: "q3", title: "Squats", target: 100, current: 0, unit: "reps", xp: 150, gold: 500 },
+          { id: "q4", title: "Running", target: 10, current: 0, unit: "km", xp: 250, gold: 1000 }
+        ],
+        dailyClaimed: false,
+        penaltyMode: false,
+        inventory: [],
+        store: [
+          { id: "s1", name: "High-Grade Mana Potion", type: "CONSUMABLE", rarity: "EPIC", cost: 2500, effect: "Restores 2500 MP" },
+          { id: "s2", name: "Elixir of Life", type: "CONSUMABLE", rarity: "LEGENDARY", cost: 15000, effect: "Full HP/MP & 0 Fatigue" },
+          { id: "s3", name: "1 Hour Guilt-Free Gaming", type: "REAL_REWARD", rarity: "RARE", cost: 3000, effect: "Real-life leisure reward" },
+          { id: "s4", name: "Cheat Meal Pass", type: "REAL_REWARD", rarity: "EPIC", cost: 8000, effect: "Order favorite meal" }
+        ],
+        shadows: [
+          { id: "sh1", name: "IGRIS", title: "Blood-Red Commander", grade: "MARSHAL", unlocked: false, bonus: "+15% XP Gain", quote: "My liege, point your blade.", imageUrl: "" },
+          { id: "sh2", name: "BERU", title: "Former Ant King", grade: "GRAND MARSHAL", unlocked: false, bonus: "+20% All Stats Aura", quote: "KIIIIEEEEEEK! For the King!", imageUrl: "" },
+          { id: "sh3", name: "BELLION", title: "Grand Marshal of Shadows", grade: "GRAND MARSHAL", unlocked: false, bonus: "+25% Gold & XP", quote: "The Shadow Army awaits your command.", imageUrl: "" },
+          { id: "sh4", name: "TUSK", title: "High Orc Shaman", grade: "COMMANDER", unlocked: false, bonus: "+20% Max MP", quote: "Hymn of the Fire Dragon!", imageUrl: "" },
+          { id: "sh5", name: "KAMISH", title: "Calamity of Humanity", grade: "MYTHIC", unlocked: false, bonus: "+50% Boss Rewards", quote: "ROOOOOOAAAAAR!", imageUrl: "" }
+        ],
+        ui: {
+          preset: "classicCyan",
+          appearance: "dark",
+          logoStyle: "cyberHex",
+          windowStyle: "liquidGlass",
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif',
+          borderWidth: 1,
+          cornerRadius: 26,
+          glassBlur: 28,
+          scanlines: false,
+          particles: true,
+          particleCount: 28,
+          soundEnabled: true,
+          hapticsEnabled: true,
+          allWindowsView: false,
+          systemTitle: "THE SYSTEM",
+          btnShape: "capsule",
+          btnShader: "liquidGlass",
+          btnGlow: 10
+        },
+        backend: {
+          baseXpPerLevel: 1000,
+          xpGrowthFactor: 1.15,
+          apPerLevel: 5,
+          hpPerLevel: 250,
+          mpPerLevel: 150
+        },
+        journal: [
+          {
+            id: "j_starter",
+            title: "Day 1 — Hunter's Field Journal",
+            date: new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }),
+            mood: "Focused",
+            paper: "lined",
+            content: "Write freely here like a physical notebook. Capture reflections, strategies, ideas, or daily notes—then add bullet points or sketch diagrams on the drawing pad.",
+            points: [
+              { id: "pt_1", text: "Complete morning physical conditioning", type: "check", done: true },
+              { id: "pt_2", text: "Review key priorities before entering Focus Dungeon", type: "bullet", done: false },
+              { id: "pt_3", text: "Sketch tomorrow's plan on the drawing canvas", type: "star", done: false }
+            ],
+            drawing: ""
+          }
+        ],
+        googleVault: {
+          bound: false,
+          email: "",
+          displayName: "",
+          vaultPin: "",
+          lastSynced: null
+        }
+      };
+
+      // --- LOAD PERSISTED STATE ---
+      function loadState() {
+        try {
+          const saved = localStorage.getItem("SOLO_SYSTEM_IOS_V6_FRESH");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              ...DEFAULT_STATE,
+              ...parsed,
+              hunter: { ...DEFAULT_STATE.hunter, ...(parsed.hunter || {}) },
+              ui: {
+                ...DEFAULT_STATE.ui,
+                ...(parsed.ui || {}),
+                windowStyle: parsed.ui?.windowStyle || "liquidGlass",
+                appearance: parsed.ui?.appearance || "dark"
+              },
+              backend: { ...DEFAULT_STATE.backend, ...(parsed.backend || {}) },
+              journal: Array.isArray(parsed.journal) && parsed.journal.length ? parsed.journal : JSON.parse(JSON.stringify(DEFAULT_STATE.journal)),
+              googleVault: { ...DEFAULT_STATE.googleVault, ...(parsed.googleVault || {}) }
+            };
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      let state = loadState();
+
+      // Ephemeral UI state
+      const uiState = {
+        activeTab: "status",
+        invSubTab: "both",
+        activeJournalId: (state.journal && state.journal[0] && state.journal[0].id) || "j_starter",
+        journalMode: "split", // "split" | "write" | "draw"
+        journalSearch: "",
+        newPointText: "",
+        newPointType: "check", // "bullet" | "check" | "star"
+        drawTool: "pen", // "pen" | "highlighter" | "eraser"
+        drawColor: "#38bdf8",
+        drawSize: 3,
+        drawUndoStack: [],
+        toast: null,
+        toastTimer: null,
+        banner: null,
+        bannerTimer: null,
+        showSpotlight: false,
+        showControl: false,
+        showIdModal: false,
+        showGoogleModal: false,
+        showQuestModal: false,
+        editingQuestId: null,
+        editQTitle: "",
+        editQTarget: 50,
+        editQUnit: "reps",
+        editQXp: 150,
+        editQGold: 500,
+        dungeonMinutes: 25,
+        dungeonSecondsLeft: 0,
+        dungeonRunning: false,
+        dungeonInterval: null,
+        // Transient form buffers
+        newStatName: "",
+        newStatDesc: "",
+        newQuestTitle: "",
+        newQuestTarget: 50,
+        newQuestUnit: "reps",
+        newQuestXp: 200,
+        newQuestGold: 600,
+        newStoreItemName: "",
+        newStoreItemCost: 2000,
+        newStoreItemEffect: "",
+        shadowName: "",
+        shadowTitle: "",
+        shadowGrade: "COMMANDER",
+        shadowBonus: "+15% All Stats",
+        shadowQuote: "I answer the Monarch's call.",
+        shadowImageUrl: "",
+        commandInput: "",
+        gEmail: state.googleVault.email || "",
+        gName: state.googleVault.displayName || state.hunter.name,
+        gPin: state.googleVault.vaultPin || "",
+        firebaseCfgInput: ""
+      };
+
+      function saveState() {
+        try {
+          localStorage.setItem("SOLO_SYSTEM_IOS_V6_FRESH", JSON.stringify(state));
+          if (state.googleVault && state.googleVault.bound && state.googleVault.email) {
+            const key = "SOLO_GVAULT_" + state.googleVault.email.toLowerCase().trim();
+            localStorage.setItem(key, JSON.stringify({ ...state, savedAt: new Date().toISOString() }));
+          }
+        } catch (e) {}
+        syncToCloud();
+      }
+
+      // --- FIREBASE CLOUD DATABASE ENGINE ---
+      // Paste your firebaseConfig from Firebase Console here for all users, or configure it in-app under Vault:
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBwNm1wGJRz2nuTt5kIFeMWl_skPrGVTNg",
+        authDomain: "solo-leveling-sytem.firebaseapp.com",
+        projectId: "solo-leveling-sytem",
+        storageBucket: "solo-leveling-sytem.firebasestorage.app",
+        messagingSenderId: "455393866845",
+        appId: "1:455393866845:web:030e88dd8bba2fbbe3c9b4",
+      };
+
+      function getFirebaseConfig() {
+        if (DEFAULT_FIREBASE_CONFIG.apiKey) return DEFAULT_FIREBASE_CONFIG;
+        try {
+          const raw = localStorage.getItem("SOLO_SYSTEM_FIREBASE_CFG");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      let fbAuth = null;
+      let fbDb = null;
+      let fbUser = null;
+      let fbSyncTimer = null;
+
+      function initFirebase() {
+        const cfg = getFirebaseConfig();
+        if (!cfg || typeof window.firebase === "undefined") return false;
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(cfg);
+          }
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          fbAuth.onAuthStateChanged(async (user) => {
+            fbUser = user || null;
+            if (user) {
+              state.googleVault.bound = true;
+              state.googleVault.email = user.email || "";
+              state.googleVault.displayName = user.displayName || state.hunter.name;
+              state.googleVault.uid = user.uid;
+              try {
+                const doc = await fbDb.collection("hunters").doc(user.uid).get();
+                if (doc.exists && doc.data()) {
+                  state = { ...DEFAULT_STATE, ...doc.data() };
+                  state.googleVault.bound = true;
+                  state.googleVault.email = user.email || "";
+                  state.googleVault.uid = user.uid;
+                  state.googleVault.lastSynced = new Date().toLocaleTimeString();
+                  localStorage.setItem("SOLO_SYSTEM_IOS_V6_FRESH", JSON.stringify(state));
+                  initFirebase();
+      render();
+                }
+              } catch (e) {}
+            }
+            render();
+          });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function syncToCloud() {
+        if (!fbDb || !fbUser) return;
+        clearTimeout(fbSyncTimer);
+        fbSyncTimer = setTimeout(async () => {
+          try {
+            const payload = JSON.parse(JSON.stringify(state));
+            payload.googleVault.lastSynced = new Date().toLocaleTimeString();
+            await fbDb.collection("hunters").doc(fbUser.uid).set(payload, { merge: true });
+          } catch (e) {}
+        }, 600);
+      }
+
+      async function cloudSignInWithGoogle() {
+        if (!fbAuth) {
+          if (!initFirebase()) {
+            notify("Paste your Firebase Config first to enable Cloud Sync.", "danger");
+            return;
+          }
+        }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          const res = await fbAuth.signInWithPopup(provider);
+          const user = res.user;
+          if (user) {
+            const doc = await fbDb.collection("hunters").doc(user.uid).get();
+            if (doc.exists && doc.data()) {
+              state = { ...DEFAULT_STATE, ...doc.data() };
+              notify(`Cloud progress restored for ${user.email}!`, "levelup");
+            } else {
+              await fbDb.collection("hunters").doc(user.uid).set(state);
+              notify(`Cloud Vault created for ${user.email}!`, "levelup");
+            }
+            state.googleVault.bound = true;
+            state.googleVault.email = user.email || "";
+            state.googleVault.uid = user.uid;
+            state.googleVault.lastSynced = new Date().toLocaleTimeString();
+            saveState();
+            uiState.showGoogleModal = false;
+            render();
+          }
+        } catch (err) {
+          notify("Google Sign-In failed: " + (err && err.message ? err.message : "Check Firebase Authorized Domains"), "danger");
+        }
+      }
+
+      async function cloudSignOut() {
+        if (fbAuth) {
+          try { await fbAuth.signOut(); } catch (e) {}
+        }
+        fbUser = null;
+        state.googleVault.bound = false;
+        saveState();
+        notify("Signed out of Cloud Vault.");
+      }
+
+
+      // --- SOUND & HAPTICS ---
+      function triggerFeedback(type) {
+        if (state.ui.hapticsEnabled && navigator.vibrate) {
+          if (type === "levelup" || type === "arise") navigator.vibrate([30, 50, 60]);
+          else if (type === "danger") navigator.vibrate([60, 35, 60]);
+          else navigator.vibrate(12);
+        }
+        if (!state.ui.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          if (type === "click") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(1100, now);
+            osc.frequency.exponentialRampToValueAtTime(1480, now + 0.04);
+            gain.gain.setValueAtTime(0.045, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.045);
+          } else if (type === "levelup") {
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              gain.gain.setValueAtTime(0.09, now + idx * 0.07);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.42);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.07);
+              osc.stop(now + idx * 0.07 + 0.42);
+            });
+          } else if (type === "arise") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(110, now);
+            osc.frequency.exponentialRampToValueAtTime(440, now + 0.6);
+            gain.gain.setValueAtTime(0.13, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.65);
+          } else if (type === "danger") {
+            [320, 220].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+              gain.gain.setValueAtTime(0.08, now + idx * 0.13);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.14);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.13);
+              osc.stop(now + idx * 0.13 + 0.14);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function notify(msg, type = "info") {
+        triggerFeedback(type);
+        uiState.toast = { msg, type };
+        if (uiState.toastTimer) clearTimeout(uiState.toastTimer);
+        uiState.toastTimer = setTimeout(() => {
+          uiState.toast = null;
+          render();
+        }, 3600);
+        render();
+      }
+
+      function triggerBanner(title, subtitle) {
+        uiState.banner = { title, subtitle };
+        if (uiState.bannerTimer) clearTimeout(uiState.bannerTimer);
+        uiState.bannerTimer = setTimeout(() => {
+          uiState.banner = null;
+          render();
+        }, 2600);
+        render();
+      }
+
+      // --- THEME & STYLE HELPERS ---
+      function getPalette() {
+        if (state.penaltyMode) return COLOR_PRESETS.bloodPenalty;
+        return COLOR_PRESETS[state.ui.preset] || COLOR_PRESETS.classicCyan;
+      }
+
+      function isLightMode() {
+        return state.ui.appearance === "light" && !state.penaltyMode;
+      }
+
+      function getTokens() {
+        const light = isLightMode();
+        const pal = getPalette();
+        return {
+          light,
+          pal,
+          textPrimary: light ? "#0f172a" : "#f8fafc",
+          textSecondary: light ? "rgba(15, 23, 42, 0.62)" : "rgba(248, 250, 252, 0.64)",
+          hairline: light ? "rgba(15, 23, 42, 0.1)" : "rgba(255, 255, 255, 0.11)",
+          subSurface: light ? "rgba(255, 255, 255, 0.58)" : "rgba(255, 255, 255, 0.055)",
+          inputBg: light ? "rgba(15, 23, 42, 0.06)" : "rgba(0, 0, 0, 0.28)"
+        };
+      }
+
+      function windowCss(elevated = false) {
+        const { light, pal } = getTokens();
+        let clipPath = "none";
+        let borderStyle = "solid";
+        let radius = `${state.ui.cornerRadius}px`;
+
+        if (state.ui.windowStyle === "angular") {
+          clipPath = "polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))";
+          radius = "6px";
+        } else if (state.ui.windowStyle === "hex") {
+          clipPath = "polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px)";
+          radius = "6px";
+        } else if (state.ui.windowStyle === "brutal") {
+          borderStyle = "double";
+          radius = "8px";
+        }
+
+        const blurPx = state.ui.glassBlur || 28;
+        const bg = light
+          ? elevated
+            ? "linear-gradient(155deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.76) 100%)"
+            : "linear-gradient(155deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.54) 100%)"
+          : elevated
+            ? "linear-gradient(155deg, rgba(28, 34, 50, 0.9) 0%, rgba(16, 20, 32, 0.84) 100%)"
+            : "linear-gradient(155deg, rgba(255, 255, 255, 0.105) 0%, rgba(255, 255, 255, 0.04) 100%)";
+
+        const borderColor = light ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.16)";
+        const shadow = light
+          ? "inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 36px -10px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.05)"
+          : `inset 0 1px 0 rgba(255,255,255,0.24), inset 0 0 0 0.5px rgba(255,255,255,0.08), 0 20px 50px -15px rgba(0,0,0,0.55), 0 0 32px ${pal.primary}14`;
+
+        return `background:${bg};border:${state.ui.borderWidth}px ${borderStyle} ${borderColor};border-radius:${radius};backdrop-filter:blur(${blurPx}px) saturate(190%);-webkit-backdrop-filter:blur(${blurPx}px) saturate(190%);box-shadow:${shadow};clip-path:${clipPath};`;
+      }
+
+      function btnCss(variant = "primary") {
+        const { light, pal, textPrimary, hairline, subSurface } = getTokens();
+        const isSecondary = variant === "secondary";
+        const baseColor = variant === "danger" ? pal.danger : variant === "gold" ? "#ff9f0a" : pal.primary;
+
+        let radius = "9999px";
+        let clipPath = "none";
+        if (state.ui.btnShape === "chamfer") {
+          clipPath = "polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px)";
+          radius = "0px";
+        } else if (state.ui.btnShape === "sharp") {
+          radius = "4px";
+        } else if (state.ui.btnShape === "rounded") {
+          radius = "14px";
+        } else if (state.ui.btnShape === "hex") {
+          clipPath = "polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%)";
+          radius = "0px";
+        }
+
+        let bg, border, color, shadow;
+        if (state.ui.btnShader === "liquidGlass") {
+          if (isSecondary) {
+            bg = light
+              ? "linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.62))"
+              : "linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06))";
+            border = light ? "1px solid rgba(15,23,42,0.1)" : "1px solid rgba(255,255,255,0.16)";
+            color = textPrimary;
+            shadow = light
+              ? "inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(15,23,42,0.06)"
+              : "inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 14px rgba(0,0,0,0.22)";
+          } else {
+            bg = `linear-gradient(180deg, ${baseColor}f0, ${baseColor}cc)`;
+            border = "1px solid rgba(255,255,255,0.3)";
+            color = variant === "gold" || baseColor === "#ffd60a" || baseColor === "#f8fafc" ? "#0b0f19" : "#ffffff";
+            shadow = `inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 20px ${baseColor}44`;
+          }
+        } else if (state.ui.btnShader === "gradient") {
+          bg = isSecondary ? subSurface : `linear-gradient(135deg, ${baseColor}, ${pal.secondary})`;
+          border = "1px solid rgba(255,255,255,0.22)";
+          color = isSecondary ? textPrimary : "#ffffff";
+          shadow = `0 6px 18px ${isSecondary ? "rgba(0,0,0,0.12)" : baseColor + "40"}`;
+        } else if (state.ui.btnShader === "solid") {
+          bg = isSecondary ? (light ? "#e2e8f0" : "#1e293b") : baseColor;
+          border = "none";
+          color = isSecondary ? textPrimary : "#020617";
+          shadow = "0 2px 8px rgba(0,0,0,0.18)";
+        } else if (state.ui.btnShader === "wireframe") {
+          bg = "transparent";
+          border = `1.5px solid ${isSecondary ? hairline : baseColor}`;
+          color = isSecondary ? textPrimary : baseColor;
+          shadow = "none";
+        } else {
+          bg = isSecondary ? subSurface : `${baseColor}24`;
+          border = `1px solid ${isSecondary ? hairline : baseColor + "66"}`;
+          color = isSecondary ? textPrimary : (light ? "#0f172a" : "#ffffff");
+          shadow = isSecondary ? "none" : `0 0 ${state.ui.btnGlow}px ${baseColor}33`;
+        }
+
+        return `background:${bg};border:${border};border-radius:${radius};clip-path:${clipPath};color:${color};box-shadow:${shadow};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;`;
+      }
+
+      function inputCss() {
+        const { inputBg, hairline, textPrimary } = getTokens();
+        return `background:${inputBg};border:1px solid ${hairline};color:${textPrimary};border-radius:13px;`;
+      }
+
+      // --- SF SYMBOLS SVG ICONS ---
+      function sfIcon(name, cls = "w-5 h-5") {
+        const a = `class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"`;
+        switch (name) {
+          case "status": return `<svg ${a}><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`;
+          case "quests": return `<svg ${a}><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5.5"/></svg>`;
+          case "inventory": return `<svg ${a}><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
+          case "shadows": return `<svg ${a}><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z"/></svg>`;
+          case "architect": return `<svg ${a}><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg>`;
+          case "search": return `<svg ${a}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
+          case "cloud": return `<svg ${a}><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19Z"/></svg>`;
+          case "download": return `<svg ${a}><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+          case "sun": return `<svg ${a}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+          case "moon": return `<svg ${a}><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>`;
+          case "bolt": return `<svg ${a}><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>`;
+          case "timer": return `<svg ${a}><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>`;
+          case "journal": return `<svg ${a}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>`;
+          case "pen": return `<svg ${a}><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;
+          case "eraser": return `<svg ${a}><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>`;
+          case "undo": return `<svg ${a}><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`;
+          case "plus": return `<svg ${a}><path d="M12 5v14M5 12h14"/></svg>`;
+          case "trash": return `<svg ${a}><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>`;
+          case "close": return `<svg ${a}><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+          default: return "";
+        }
+      }
+
+      function systemLogoHtml(size = "sm") {
+        const { pal } = getTokens();
+        const dim = size === "sm" ? "w-9 h-9 rounded-[11px]" : "w-11 h-11 rounded-[14px]";
+        let svg = "";
+        if (state.ui.logoStyle === "monarchCrown") {
+          svg = `<svg class="w-5 h-5" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="${pal.primary}" stroke-width="3" stroke-dasharray="6 4"/><path d="M20,68 L28,34 L43,53 L50,22 L57,53 L72,34 L80,68 Z" stroke="${pal.primary}" stroke-width="5.5" stroke-linejoin="round" fill="${pal.accent}33"/><path d="M24,78 L76,78" stroke="${pal.accent}" stroke-width="6" stroke-linecap="round"/></svg>`;
+        } else if (state.ui.logoStyle === "levelCrest") {
+          svg = `<svg class="w-5 h-5" viewBox="0 0 100 100" fill="none"><path d="M50,10 L86,26 L86,55 C86,76 50,92 50,92 C50,92 14,76 14,55 L14,26 Z" stroke="${pal.primary}" stroke-width="5.5" stroke-linejoin="round"/><path d="M32,56 L50,36 L68,56" stroke="${pal.accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M32,72 L50,52 L68,72" stroke="${pal.primary}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        } else if (state.ui.logoStyle === "architectNode") {
+          svg = `<svg class="w-5 h-5" viewBox="0 0 100 100" fill="none"><path d="M14,32 L14,14 L32,14 M68,14 L86,14 L86,32 M86,68 L86,86 L68,86 M32,86 L14,86 L14,68" stroke="${pal.primary}" stroke-width="5.5" stroke-linecap="round"/><polygon points="50,20 80,50 50,80 20,50" stroke="${pal.accent}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="10" fill="${pal.primary}"/></svg>`;
+        } else {
+          svg = `<svg class="w-5 h-5" viewBox="0 0 100 100" fill="none"><polygon points="50,7 90,28 90,72 50,93 10,72 10,28" stroke="${pal.primary}" stroke-width="5.5" stroke-linejoin="round" fill="${pal.primary}18"/><path d="M64,33 L39,33 L33,44 L67,56 L61,67 L36,67" stroke="${pal.accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        }
+        return `<div class="${dim} shrink-0 flex items-center justify-center relative overflow-hidden" style="background:linear-gradient(145deg,${pal.primary}33,${pal.accent}18);border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 6px 18px ${pal.primary}33;">${svg}</div>`;
+      }
+
+      function activityRingHtml(pct, color, label) {
+        const { light } = getTokens();
+        const size = 54, sw = 5.5;
+        const r = (size - sw) / 2;
+        const c = 2 * Math.PI * r;
+        const clamped = Math.max(0, Math.min(100, pct));
+        const offset = c - (clamped / 100) * c;
+        const track = light ? "rgba(15,23,42,0.1)" : "rgba(255,255,255,0.12)";
+        return `
+          <div class="relative inline-flex items-center justify-center shrink-0" style="width:${size}px;height:${size}px;">
+            <svg width="${size}" height="${size}" class="-rotate-90">
+              <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${track}" stroke-width="${sw}"/>
+              <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 0.55s cubic-bezier(0.22,1,0.36,1);filter:drop-shadow(0 0 6px ${color}66);"/>
+            </svg>
+            <span class="absolute text-[10px] font-bold tabular-nums">${esc(label)}</span>
+          </div>`;
+      }
+
+      function radarChartHtml() {
+        const { light, pal } = getTokens();
+        const topStats = state.hunter.stats.slice(0, 6);
+        const count = topStats.length;
+        if (count < 3) return "";
+        const maxVal = Math.max(50, ...topStats.map((s) => s.val));
+        const cx = 110, cy = 110, r = 74;
+        const pt = (idx, ratio) => {
+          const angle = (Math.PI * 2 * idx) / count - Math.PI / 2;
+          return [cx + r * ratio * Math.cos(angle), cy + r * ratio * Math.sin(angle)];
+        };
+        const statRatio = (v) => (v <= 0 ? 0.06 : Math.min(1, Math.max(0.14, v / maxVal)));
+        const poly = topStats.map((s, idx) => pt(idx, statRatio(s.val)).join(",")).join(" ");
+        const gridColor = light ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.14)";
+        const labelColor = light ? "#334155" : "rgba(248,250,252,0.85)";
+
+        const rings = [0.25, 0.5, 0.75, 1]
+          .map((lvl) => `<polygon points="${topStats.map((_, i) => pt(i, lvl).join(",")).join(" ")}" fill="none" stroke="${gridColor}" stroke-width="1"/>`)
+          .join("");
+
+        const spokes = topStats.map((s, idx) => {
+          const [x, y] = pt(idx, 1);
+          const [lx, ly] = pt(idx, 1.22);
+          const [px, py] = pt(idx, statRatio(s.val));
+          return `
+            <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${gridColor}" stroke-width="1"/>
+            <circle cx="${px}" cy="${py}" r="3.5" fill="${pal.primary}" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="${lx}" y="${ly}" fill="${labelColor}" font-size="10.5" font-weight="600" text-anchor="middle" dominant-baseline="middle">${esc(s.name.split(" ")[0])}</text>
+          `;
+        }).join("");
+
+        return `
+          <svg width="210" height="210" viewBox="0 0 220 220" class="max-w-full h-auto">
+            <defs>
+              <linearGradient id="radarGlassFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${pal.primary}" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="${pal.accent}" stop-opacity="0.18"/>
+              </linearGradient>
+            </defs>
+            ${rings}
+            ${spokes}
+            <polygon points="${poly}" fill="url(#radarGlassFill)" stroke="${pal.primary}" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>`;
+      }
+
+      function iosSwitchHtml(action, checked) {
+        const { pal } = getTokens();
+        return `
+          <button type="button" data-action="${action}" role="switch" aria-checked="${checked}"
+            class="relative inline-flex h-[30px] w-[50px] shrink-0 cursor-pointer items-center rounded-full transition-colors duration-300"
+            style="background:${checked ? pal.primary : "rgba(120,120,128,0.34)"};box-shadow:${checked ? `0 0 12px ${pal.primary}55` : "inset 0 1px 2px rgba(0,0,0,0.25)"};">
+            <span class="inline-block h-[26px] w-[26px] rounded-full bg-white shadow-md transition-transform duration-300"
+              style="transform:translateX(${checked ? "22px" : "2px"});box-shadow:0 2px 6px rgba(0,0,0,0.28);"></span>
+          </button>`;
+      }
+
+      // --- BUSINESS LOGIC ---
+      function getMaxXpForLevel(lvl = state.hunter.level) {
+        return Math.max(1, Math.floor(state.backend.baseXpPerLevel * Math.pow(state.backend.xpGrowthFactor, Math.max(0, lvl - 1))));
+      }
+
+      function gainRewards(xpDelta, goldDelta, label = "Reward Acquired") {
+        const fatigued = state.hunter.fatigue >= 80;
+        const mult = fatigued ? 0.5 : 1;
+        const finalXp = Math.round(xpDelta * mult);
+        const finalGold = Math.round(goldDelta * mult);
+
+        let newXp = state.hunter.xp + finalXp;
+        let newLevel = state.hunter.level;
+        let newAp = state.hunter.ap;
+        let newMaxHp = state.hunter.maxHp;
+        let newMaxMp = state.hunter.maxMp;
+        let leveledUp = false;
+
+        let reqXp = getMaxXpForLevel(newLevel);
+        while (newXp >= reqXp) {
+          newXp -= reqXp;
+          newLevel += 1;
+          newAp += state.backend.apPerLevel;
+          newMaxHp += state.backend.hpPerLevel;
+          newMaxMp += state.backend.mpPerLevel;
+          leveledUp = true;
+          reqXp = getMaxXpForLevel(newLevel);
+        }
+
+        state.hunter.level = newLevel;
+        state.hunter.xp = newXp;
+        state.hunter.gold += finalGold;
+        state.hunter.ap = newAp;
+        state.hunter.maxHp = newMaxHp;
+        state.hunter.maxMp = newMaxMp;
+        if (leveledUp) {
+          state.hunter.hp = newMaxHp;
+          state.hunter.mp = newMaxMp;
+        }
+        saveState();
+
+        if (leveledUp) {
+          triggerBanner("Level Up", `Reached Level ${newLevel} • +${state.backend.apPerLevel} Ability Points`);
+          notify(`Level Up! Reached Level ${newLevel}`, "levelup");
+        } else {
+          notify(`${label}: +${finalXp} XP, +${finalGold} G${fatigued ? " (Halved by High Fatigue!)" : ""}`, fatigued ? "danger" : "info");
+        }
+      }
+
+      function claimDailyReward() {
+        const allDone = state.quests.every((q) => q.current >= q.target);
+        if (!allDone) {
+          notify("Complete all Daily Quests before claiming your reward.", "danger");
+          return;
+        }
+        if (state.dailyClaimed) {
+          notify("Daily Quest reward already claimed today.", "info");
+          return;
+        }
+        state.dailyClaimed = true;
+        state.penaltyMode = false;
+        state.hunter.streak = (state.hunter.streak || 1) + 1;
+        state.hunter.hp = state.hunter.maxHp;
+        state.hunter.mp = state.hunter.maxMp;
+        state.hunter.fatigue = 0;
+        state.hunter.ap += 3;
+        saveState();
+        triggerBanner("Daily Quest Cleared", "Full Status Recovery & +3 Ability Points");
+        gainRewards(600, 3000, "Daily Quest Completed");
+      }
+
+      function executeCommand(rawCmd) {
+        const cmd = (rawCmd || uiState.commandInput).trim().toUpperCase();
+        if (!cmd) return;
+        uiState.commandInput = "";
+        uiState.showSpotlight = false;
+        if (cmd === "ARISE") {
+          uiState.activeTab = "shadows";
+          triggerBanner("ARISE", "Summoning the Monarch's Legion");
+          notify("Summoning the Shadow Army...", "arise");
+        } else if (cmd === "RECOVER") {
+          state.hunter.hp = state.hunter.maxHp;
+          state.hunter.mp = state.hunter.maxMp;
+          state.hunter.fatigue = 0;
+          saveState();
+          notify("Full Status Recovery activated.", "levelup");
+        } else if (cmd === "LEVEL UP") {
+          gainRewards(getMaxXpForLevel(), 5000, "Directive: Level Up");
+        } else if (cmd === "CLAIM") {
+          claimDailyReward();
+        } else if (cmd === "STATUS") {
+          uiState.activeTab = "status";
+          notify("Opened Hunter Status.");
+        } else if (cmd === "JOURNAL") {
+          uiState.activeTab = "journal";
+          notify("Opened Physical Journal.");
+        } else if (cmd === "PENALTY") {
+          state.penaltyMode = !state.penaltyMode;
+          saveState();
+          triggerBanner("Penalty Zone", "Survive the Crimson Trial");
+          notify("Penalty Zone toggled.", "danger");
+        } else {
+          notify(`Executed directive: ${cmd}`);
+        }
+      }
+
+      function startOrPauseDungeon() {
+        if (uiState.dungeonRunning) {
+          clearInterval(uiState.dungeonInterval);
+          uiState.dungeonRunning = false;
+          notify("Dungeon focus timer paused.");
+        } else {
+          if (uiState.dungeonSecondsLeft <= 0) {
+            const hpCost = Math.max(1, Math.round(state.hunter.maxHp * 0.3));
+            if (state.hunter.hp < hpCost) {
+              notify(`Low Health (${hpCost.toLocaleString()} HP / 30% required)! Rest or use a Potion before entering a Dungeon.`, "danger");
+              return;
+            }
+            state.hunter.hp = Math.max(0, state.hunter.hp - hpCost);
+            state.hunter.fatigue = Math.min(100, (state.hunter.fatigue || 0) + 15);
+            saveState();
+            uiState.dungeonSecondsLeft = uiState.dungeonMinutes * 60;
+          }
+          uiState.dungeonRunning = true;
+          clearInterval(uiState.dungeonInterval);
+          uiState.dungeonInterval = setInterval(() => {
+            uiState.dungeonSecondsLeft -= 1;
+            if (uiState.dungeonSecondsLeft <= 0) {
+              clearInterval(uiState.dungeonInterval);
+              uiState.dungeonRunning = false;
+              uiState.dungeonSecondsLeft = 0;
+              gainRewards(600, 3000, "S-Rank Instant Dungeon Cleared");
+              return;
+            }
+            const timerEl = document.getElementById("dungeon-timer-readout");
+            const islandEl = document.getElementById("island-live-text");
+            const formatted = `${String(Math.floor(uiState.dungeonSecondsLeft / 60)).padStart(2, "0")}:${String(uiState.dungeonSecondsLeft % 60).padStart(2, "0")}`;
+            if (timerEl) timerEl.textContent = formatted;
+            if (islandEl && !uiState.toast) islandEl.textContent = `Instant Dungeon Active • ${formatted}`;
+          }, 1000);
+          notify("Entered S-Rank Instant Dungeon.");
+        }
+      }
+
+      // --- VIEWS ---
+      function renderStatusView() {
+        const { pal, textSecondary, hairline, subSurface, light } = getTokens();
+        const maxXp = getMaxXpForLevel();
+        const hpPct = (state.hunter.hp / Math.max(1, state.hunter.maxHp)) * 100;
+        const mpPct = (state.hunter.mp / Math.max(1, state.hunter.maxMp)) * 100;
+        const combatPower = Math.max(0, state.hunter.level - 1) * 150 + state.hunter.stats.reduce((a, b) => a + b.val * 25, 0);
+        const trackBg = light ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.1)";
+
+        const statsRows = state.hunter.stats.map((st) => `
+          <div class="flex items-center justify-between gap-2 px-3.5 py-3" style="border-color:${hairline};">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">${esc(st.name)}</div>
+              <div class="text-[11px] truncate" style="color:${textSecondary};">${esc(st.desc)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-lg font-bold tabular-nums px-1.5" style="color:${pal.primary};">${st.val}</span>
+              <button data-action="alloc-stat" data-id="${esc(st.id)}" data-delta="1" style="${btnCss("primary")}" class="ios-press px-2.5 py-1 text-xs font-semibold">+1</button>
+              <button data-action="alloc-stat" data-id="${esc(st.id)}" data-delta="5" style="${btnCss("secondary")}" class="ios-press px-2.5 py-1 text-xs font-semibold">+5</button>
+              ${st.id.startsWith("st_") ? `<button data-action="remove-stat" data-id="${esc(st.id)}" style="${btnCss("danger")}" class="ios-press w-6 h-6 flex items-center justify-center text-xs font-bold">×</button>` : ""}
+            </div>
+          </div>`).join("");
+
+        return `
+          <div class="space-y-5 ios-card-enter">
+            <div style="${windowCss()}" class="p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b" style="border-color:${hairline};">
+                <div class="flex items-center gap-4">
+                  <div class="relative group w-20 h-20 rounded-[22px] overflow-hidden flex items-center justify-center shrink-0"
+                    style="background:linear-gradient(145deg,${pal.primary}30,${pal.secondary}25);border:1.5px solid rgba(255,255,255,0.28);box-shadow:0 10px 28px ${pal.primary}28;">
+                    ${state.hunter.avatarUrl
+                      ? `<img src="${state.hunter.avatarUrl}" alt="Hunter ID" class="w-full h-full object-cover"/>`
+                      : `<div class="text-center text-[11px] font-semibold tracking-wide" style="color:${pal.primary};">HUNTER<br/>ID</div>`}
+                    <label class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[10px] font-semibold cursor-pointer transition-opacity text-white text-center p-1 backdrop-blur-sm">
+                      Edit Photo
+                      <input type="file" accept="image/*" class="hidden" data-upload="hunter"/>
+                    </label>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span class="text-[11px] px-2.5 py-0.5 font-semibold rounded-full" style="background:${pal.primary}24;color:${pal.primary};border:1px solid ${pal.primary}44;">${esc(state.hunter.rank)}</span>
+                      <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background:${subSurface};color:${textSecondary};">${esc(state.hunter.job)}</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight leading-tight truncate">${esc(state.hunter.name)}</h2>
+                    <p class="text-xs mt-0.5 truncate" style="color:${textSecondary};">“${esc(state.hunter.title)}” • 🔥 ${state.hunter.streak || 0}-day streak</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <div class="text-left sm:text-right">
+                    <div class="text-3xl font-bold tracking-tight tabular-nums" style="color:${pal.primary};">Lv. ${state.hunter.level}</div>
+                    <div class="text-xs tabular-nums" style="color:${textSecondary};">${state.hunter.xp.toLocaleString()} / ${maxXp.toLocaleString()} XP</div>
+                  </div>
+                  <button data-action="open-id" style="${btnCss("secondary")}" class="ios-press px-4 py-2 text-xs font-semibold">Edit Profile</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-5">
+                <div class="p-4 rounded-[20px] flex items-center gap-3.5" style="background:${subSurface};border:1px solid ${hairline};">
+                  ${activityRingHtml(hpPct, "#ff375f", `${Math.round(hpPct)}%`)}
+                  <div class="flex-1 min-w-0">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider" style="color:${textSecondary};">Health (HP)</div>
+                    <div class="text-base font-bold tabular-nums mt-0.5">${state.hunter.hp.toLocaleString()} <span class="text-xs font-normal" style="color:${textSecondary};">/ ${state.hunter.maxHp.toLocaleString()}</span></div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden mt-2" style="background:${trackBg};"><div class="h-full rounded-full" style="width:${Math.min(100, hpPct)}%;background:#ff375f;"></div></div>
+                  </div>
+                </div>
+                <div class="p-4 rounded-[20px] flex items-center gap-3.5" style="background:${subSurface};border:1px solid ${hairline};">
+                  ${activityRingHtml(mpPct, pal.primary, `${Math.round(mpPct)}%`)}
+                  <div class="flex-1 min-w-0">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider" style="color:${textSecondary};">Mana (MP)</div>
+                    <div class="text-base font-bold tabular-nums mt-0.5">${state.hunter.mp.toLocaleString()} <span class="text-xs font-normal" style="color:${textSecondary};">/ ${state.hunter.maxMp.toLocaleString()}</span></div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden mt-2" style="background:${trackBg};"><div class="h-full rounded-full" style="width:${Math.min(100, mpPct)}%;background:${pal.primary};"></div></div>
+                  </div>
+                </div>
+                <div class="p-4 rounded-[20px] flex items-center justify-between gap-3" style="background:${subSurface};border:1px solid ${state.hunter.fatigue >= 80 ? "rgba(255,69,58,0.45)" : hairline};">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider" style="color:${state.hunter.fatigue >= 80 ? "#ff453a" : textSecondary};">Fatigue ${state.hunter.fatigue}%</span>
+                      <button data-action="rest-hunter" style="${btnCss("secondary")}" class="ios-press px-2 py-0.5 text-[10px] font-semibold" title="Rest to recover HP, MP & reduce Fatigue">Rest</button>
+                    </div>
+                    <div class="text-lg font-bold tabular-nums mt-0.5" style="color:#ff9f0a;">${state.hunter.gold.toLocaleString()} G</div>
+                    <div class="text-[11px] mt-0.5" style="color:${textSecondary};">${state.hunter.fatigue >= 80 ? "High Fatigue: Rewards -50%" : "System Wallet"}</div>
+                  </div>
+                  <div class="text-right pl-3 border-l shrink-0" style="border-color:${hairline};">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider" style="color:${textSecondary};">Points</div>
+                    <div class="text-2xl font-bold tabular-nums" style="color:${pal.primary};">${state.hunter.ap}</div>
+                    <div class="text-[11px]" style="color:${textSecondary};">Available AP</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div style="${windowCss()}" class="lg:col-span-5 p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-semibold tracking-tight">Hunter Attributes</h3>
+                  <span class="text-xs font-medium tabular-nums" style="color:${pal.primary};">${state.hunter.ap} AP left</span>
+                </div>
+                <div class="rounded-[18px] overflow-hidden divide-y" style="background:${subSurface};border:1px solid ${hairline};">${statsRows}</div>
+              </div>
+
+              <div style="${windowCss()}" class="lg:col-span-3 p-5 flex flex-col items-center justify-between">
+                <div class="w-full flex items-center justify-between mb-1">
+                  <h3 class="text-sm font-semibold tracking-tight">Biometric Radar</h3>
+                  <span class="w-2 h-2 rounded-full" style="background:#30d158;box-shadow:0 0 8px #30d158;"></span>
+                </div>
+                ${radarChartHtml()}
+                <div class="w-full p-3 rounded-[16px] text-center mt-2" style="background:${subSurface};border:1px solid ${hairline};">
+                  <span class="text-[11px] font-medium block" style="color:${textSecondary};">Combat Power</span>
+                  <span class="text-xl font-bold tabular-nums" style="color:${pal.primary};">${combatPower.toLocaleString()} CP</span>
+                </div>
+              </div>
+
+              <div style="${windowCss()}" class="lg:col-span-4 p-5 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-sm font-semibold tracking-tight mb-1">Register Real-Life Stat</h3>
+                  <p class="text-xs mb-4 leading-relaxed" style="color:${textSecondary};">Add custom attributes like Coding, Physique, Discipline, or Wealth to track your real-world growth.</p>
+                  <div class="space-y-2.5">
+                    <input type="text" data-bind="newStatName" value="${esc(uiState.newStatName)}" placeholder="Attribute name (e.g. CODING)" class="w-full px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                    <input type="text" data-bind="newStatDesc" value="${esc(uiState.newStatDesc)}" placeholder="Short description..." class="w-full px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                    <button data-action="add-stat" style="${btnCss("primary")}" class="ios-press w-full py-2.5 text-xs font-semibold">Add Attribute</button>
+                  </div>
+                </div>
+                <div class="mt-5 pt-3.5 border-t flex items-center justify-between text-xs" style="border-color:${hairline};">
+                  <span style="color:${textSecondary};">Active Shadow Aura</span>
+                  <span class="font-semibold px-2.5 py-0.5 rounded-full" style="background:rgba(48,209,88,0.16);color:#30d158;">+${state.shadows.filter((s) => s.unlocked).length * 15}% Output</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderQuestsView() {
+        const { pal, textSecondary, hairline, subSurface, light } = getTokens();
+        const completedCount = state.quests.filter((q) => q.current >= q.target).length;
+        const trackBg = light ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.1)";
+        const timerStr = uiState.dungeonRunning
+          ? `${String(Math.floor(uiState.dungeonSecondsLeft / 60)).padStart(2, "0")}:${String(uiState.dungeonSecondsLeft % 60).padStart(2, "0")}`
+          : `${uiState.dungeonMinutes}:00`;
+
+        const questCards = state.quests.map((q) => {
+          const pct = Math.min(100, Math.round((q.current / Math.max(1, q.target)) * 100));
+          const done = pct >= 100;
+          return `
+            <div class="p-4 rounded-[20px]" style="background:${subSurface};border:1px solid ${done ? "rgba(48,209,88,0.42)" : hairline};">
+              <div class="flex justify-between items-start gap-2 mb-2.5">
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm truncate">${esc(q.title)}</div>
+                  <div class="text-[11px] tabular-nums mt-0.5" style="color:${textSecondary};">+${q.xp} XP • +${q.gold} G ${q.claimed ? `<span class="ml-1 text-[#30d158] font-semibold">• Claimed ✓</span>` : ""}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full" style="background:${done ? "rgba(48,209,88,0.16)" : `${pal.primary}1c`};color:${done ? "#30d158" : pal.primary};">${q.current} / ${q.target} ${esc(q.unit)}</span>
+                  <button data-action="edit-quest" data-id="${esc(q.id)}" style="${btnCss("secondary")}" class="ios-press px-2 py-0.5 text-[11px] font-semibold" title="Customize Quest">Edit</button>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden mb-3" style="background:${trackBg};">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${done ? "#30d158" : pal.primary};"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button data-action="del-quest" data-id="${esc(q.id)}" class="text-[11px] opacity-60 hover:opacity-100" style="color:${pal.danger};">Delete</button>
+                <div class="flex gap-1.5">
+                  <button data-action="quest-prog" data-id="${esc(q.id)}" data-delta="10" style="${btnCss("primary")}" class="ios-press px-3 py-1 text-xs font-semibold">+10</button>
+                  <button data-action="quest-prog" data-id="${esc(q.id)}" data-delta="${q.target}" style="${btnCss("secondary")}" class="ios-press px-2.5 py-1 text-xs font-semibold">Done</button>
+                  <button data-action="quest-prog" data-id="${esc(q.id)}" data-delta="-${q.target}" style="${btnCss("secondary")}" class="ios-press px-2.5 py-1 text-xs font-medium">Reset</button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="space-y-5 ios-card-enter">
+            <div style="${windowCss()}" class="p-5 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b" style="border-color:${hairline};">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider" style="color:${pal.primary};">Daily Directive • ${completedCount}/${state.quests.length} Completed</span>
+                  <h2 class="text-2xl font-bold tracking-tight mt-0.5">Preparation to Become Strong</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button data-action="ai-quest" style="${btnCss("secondary")}" class="ios-press px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5">${sfIcon("bolt", "w-3.5 h-3.5")}Quick Quest</button>
+                  <button data-action="claim-daily" style="${btnCss("primary")}" class="ios-press px-4 py-2 text-xs font-semibold">${state.dailyClaimed ? "Reward Claimed ✓" : "Claim Daily Reward"}</button>
+                  <button data-action="toggle-penalty" style="${btnCss("danger")}" class="ios-press px-3.5 py-2 text-xs font-semibold">${state.penaltyMode ? "Exit Penalty" : "Penalty Zone"}</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${questCards}</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div style="${windowCss()}" class="p-5 space-y-3.5">
+                <h3 class="text-sm font-semibold tracking-tight">Add Custom Daily Goal</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <input type="text" data-bind="newQuestTitle" value="${esc(uiState.newQuestTitle)}" placeholder="Quest name (e.g. Read 20 Pages)" class="col-span-2 px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                  <input type="number" data-bind="newQuestTarget" value="${esc(uiState.newQuestTarget)}" placeholder="Target" class="px-3 py-2.5 text-xs outline-none tabular-nums" style="${inputCss()}"/>
+                  <input type="text" data-bind="newQuestUnit" value="${esc(uiState.newQuestUnit)}" placeholder="Unit" class="px-3 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                  <input type="number" data-bind="newQuestXp" value="${esc(uiState.newQuestXp)}" placeholder="XP" class="col-span-1 sm:col-span-2 px-3 py-2.5 text-xs outline-none tabular-nums" style="${inputCss()}"/>
+                  <input type="number" data-bind="newQuestGold" value="${esc(uiState.newQuestGold)}" placeholder="Gold" class="col-span-1 sm:col-span-2 px-3 py-2.5 text-xs outline-none tabular-nums" style="${inputCss()}"/>
+                </div>
+                <button data-action="add-quest" style="${btnCss("primary")}" class="ios-press w-full py-2.5 text-xs font-semibold">Add Quest Directive</button>
+              </div>
+
+              <div style="${windowCss()}" class="p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-sm font-semibold tracking-tight">${sfIcon("timer", "w-4 h-4")}Instant Dungeon Focus</div>
+                    <p class="text-xs mt-0.5" style="color:${textSecondary};">Clear a focus raid for +600 XP & +3,000 G</p>
+                  </div>
+                  <div id="dungeon-timer-readout" class="text-3xl font-bold tabular-nums tracking-tight" style="color:${pal.primary};">${timerStr}</div>
+                </div>
+                <div class="flex items-center gap-2 mt-4">
+                  <select data-select="dungeonMinutes" ${uiState.dungeonRunning ? "disabled" : ""} class="px-3 py-2.5 text-xs font-semibold outline-none" style="${inputCss()}">
+                    ${[15, 25, 45, 60].map((m) => `<option value="${m}" ${uiState.dungeonMinutes === m ? "selected" : ""} class="bg-slate-900 text-white">${m} min</option>`).join("")}
+                  </select>
+                  <button data-action="toggle-dungeon" style="${btnCss("primary")}" class="ios-press flex-1 py-2.5 text-xs font-semibold">${uiState.dungeonRunning ? "Pause Raid" : `Start Raid (${uiState.dungeonMinutes}m)`}</button>
+                  <button data-action="clear-dungeon" style="${btnCss("secondary")}" class="ios-press px-3.5 py-2.5 text-xs font-semibold">Complete</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+
+      function getActiveJournal() {
+        if (!state.journal || !state.journal.length) {
+          state.journal = JSON.parse(JSON.stringify(DEFAULT_STATE.journal));
+        }
+        let found = state.journal.find((j) => j.id === uiState.activeJournalId);
+        if (!found) {
+          found = state.journal[0];
+          uiState.activeJournalId = found.id;
+        }
+        return found;
+      }
+
+      function renderJournalView() {
+        const { pal, textPrimary, textSecondary, hairline, subSurface, light } = getTokens();
+        const entry = getActiveJournal();
+        const q = (uiState.journalSearch || "").trim().toLowerCase();
+        const filteredEntries = state.journal.filter((j) =>
+          !q || j.title.toLowerCase().includes(q) || (j.content || "").toLowerCase().includes(q) || (j.mood || "").toLowerCase().includes(q)
+        );
+
+        const paperClass =
+          entry.paper === "lined"
+            ? (light ? "paper-lined-light" : "paper-lined-dark")
+            : entry.paper === "dotted"
+            ? (light ? "paper-dotted-light" : "paper-dotted-dark")
+            : entry.paper === "grid"
+            ? (light ? "paper-grid-light" : "paper-grid-dark")
+            : "";
+
+        const modeBtns = [
+          { id: "split", label: "Write + Draw" },
+          { id: "write", label: "Write" },
+          { id: "draw", label: "Draw" }
+        ].map((m) => `
+          <button data-action="set-journal-mode" data-val="${m.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
+            style="background:${uiState.journalMode === m.id ? (light ? "#ffffff" : "rgba(255,255,255,0.16)") : "transparent"};color:${uiState.journalMode === m.id ? textPrimary : textSecondary};box-shadow:${uiState.journalMode === m.id ? "0 2px 8px rgba(0,0,0,0.15)" : "none"};">
+            ${m.label}
+          </button>`).join("");
+
+        const entryListHtml = filteredEntries.map((j) => {
+          const active = j.id === entry.id;
+          return `
+            <button data-action="select-journal" data-id="${esc(j.id)}"
+              class="ios-press w-full text-left p-3 rounded-[16px] transition-all flex items-start justify-between gap-2"
+              style="background:${active ? `${pal.primary}22` : subSurface};border:1px solid ${active ? pal.primary : hairline};">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">${esc(j.title || "Untitled Page")}</div>
+                <div class="text-[10px] mt-0.5 flex items-center gap-1.5" style="color:${textSecondary};">
+                  <span>${esc(j.date)}</span>
+                  <span>•</span>
+                  <span>${esc(j.mood || "Focused")}</span>
+                </div>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style="background:${subSurface};color:${textSecondary};">${(j.points || []).length} pts</span>
+            </button>`;
+        }).join("");
+
+        const pointsHtml = (entry.points || []).length
+          ? (entry.points || []).map((pt) => {
+              const marker =
+                pt.type === "check"
+                  ? `<button data-action="toggle-jpoint" data-id="${esc(pt.id)}" class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold transition-all" style="background:${pt.done ? "#30d158" : "transparent"};border:1.5px solid ${pt.done ? "#30d158" : pal.primary};color:#ffffff;">${pt.done ? "✓" : ""}</button>`
+                  : pt.type === "star"
+                  ? `<span class="w-5 h-5 flex items-center justify-center shrink-0 text-sm" style="color:#ff9f0a;">★</span>`
+                  : `<span class="w-5 h-5 flex items-center justify-center shrink-0 text-base font-bold" style="color:${pal.primary};">•</span>`;
+              return `
+                <div class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[14px]" style="background:${subSurface};border:1px solid ${hairline};">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${marker}
+                    <span class="text-xs leading-snug break-words ${pt.done ? "line-through opacity-55" : ""}">${esc(pt.text)}</span>
+                  </div>
+                  <button data-action="del-jpoint" data-id="${esc(pt.id)}" class="opacity-55 hover:opacity-100 p-1 shrink-0" title="Remove point">${sfIcon("close", "w-3.5 h-3.5")}</button>
+                </div>`;
+            }).join("")
+          : `<div class="text-xs py-3 text-center rounded-[14px]" style="color:${textSecondary};background:${subSurface};border:1px dashed ${hairline};">Add bullet points, checklists, or starred takeaways below.</div>`;
+
+        const inkColors = [
+          { hex: light ? "#0f172a" : "#f8fafc", name: "Ink" },
+          { hex: "#38bdf8", name: "Cyan" },
+          { hex: "#ff375f", name: "Crimson" },
+          { hex: "#ff9f0a", name: "Gold" },
+          { hex: "#30d158", name: "Emerald" },
+          { hex: "#bf5af2", name: "Violet" }
+        ];
+
+        const showWrite = uiState.journalMode === "split" || uiState.journalMode === "write";
+        const showDraw = uiState.journalMode === "split" || uiState.journalMode === "draw";
+
+        return `
+          <div class="space-y-5 ios-card-enter">
+            <!-- Top Journal Bar -->
+            <div style="${windowCss()}" class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider" style="color:${pal.primary};">Physical Notebook • Write, Bullet & Sketch</span>
+                <h2 class="text-2xl font-bold tracking-tight mt-0.5">Hunter's Journal</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex p-1 rounded-full" style="background:${subSurface};border:1px solid ${hairline};">${modeBtns}</div>
+                <button data-action="new-journal" style="${btnCss("primary")}" class="ios-press px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5">
+                  ${sfIcon("plus", "w-3.5 h-3.5")}New Page
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Pages Sidebar -->
+              <div style="${windowCss()}" class="lg:col-span-3 p-4 space-y-3 flex flex-col">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold">Pages (${state.journal.length})</span>
+                  ${state.journal.length > 1 ? `<button data-action="del-journal" data-id="${esc(entry.id)}" class="text-[11px] font-medium flex items-center gap-1 opacity-70 hover:opacity-100" style="color:${pal.danger};">${sfIcon("trash", "w-3.5 h-3.5")}Delete</button>` : ""}
+                </div>
+                <input id="journal-search-input" type="text" data-bind="journalSearch" value="${esc(uiState.journalSearch)}" placeholder="Search journal..." class="w-full px-3 py-2 text-xs outline-none" style="${inputCss()}"/>
+                <div class="space-y-2 max-h-[340px] overflow-y-auto pr-0.5">${entryListHtml}</div>
+              </div>
+
+              <!-- Active Physical Journal Page -->
+              <div style="${windowCss()}" class="lg:col-span-9 p-5 sm:p-6 space-y-5">
+                <!-- Page Header Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color:${hairline};">
+                  <input type="text" data-journal="title" value="${esc(entry.title)}" placeholder="Page title..."
+                    class="flex-1 min-w-[200px] bg-transparent text-xl font-bold tracking-tight outline-none" style="color:${textPrimary};"/>
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <select data-select="journalMood" class="px-3 py-1.5 text-xs font-medium outline-none" style="${inputCss()}">
+                      ${["Focused", "Grateful", "Battle Log", "Idea", "Reflection"].map((m) => `<option value="${m}" ${entry.mood === m ? "selected" : ""} class="bg-slate-900 text-white">${m}</option>`).join("")}
+                    </select>
+                    <select data-select="journalPaper" class="px-3 py-1.5 text-xs font-medium outline-none" style="${inputCss()}">
+                      <option value="lined" ${entry.paper === "lined" ? "selected" : ""} class="bg-slate-900 text-white">Lined Paper</option>
+                      <option value="dotted" ${entry.paper === "dotted" ? "selected" : ""} class="bg-slate-900 text-white">Dot Grid</option>
+                      <option value="grid" ${entry.paper === "grid" ? "selected" : ""} class="bg-slate-900 text-white">Graph Paper</option>
+                      <option value="blank" ${entry.paper === "blank" ? "selected" : ""} class="bg-slate-900 text-white">Blank Glass</option>
+                    </select>
+                    <span class="text-[11px] px-2.5 py-1 rounded-full" style="background:${subSurface};color:${textSecondary};">${esc(entry.date)}</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 ${uiState.journalMode === "split" ? "xl:grid-cols-2" : ""} gap-5">
+                  <!-- WRITING & BULLET POINTS PANE -->
+                  ${showWrite ? `
+                    <div class="space-y-4">
+                      <div>
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-xs font-semibold">Written Notes</span>
+                          <span class="text-[11px]" style="color:${textSecondary};">Auto-saved</span>
+                        </div>
+                        <textarea data-journal="content" rows="9" placeholder="Write your thoughts, reflections, or daily battle log..."
+                          class="w-full p-4 rounded-[18px] text-sm leading-[28px] outline-none resize-y ${paperClass}"
+                          style="background-color:${subSurface};border:1px solid ${hairline};color:${textPrimary};">${esc(entry.content)}</textarea>
+                      </div>
+
+                      <!-- Key Points / Bullet Journal List -->
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                          <span class="text-xs font-semibold">Key Points & Checklist</span>
+                          <span class="text-[11px]" style="color:${textSecondary};">${(entry.points || []).filter((p) => p.done).length}/${(entry.points || []).length} checked</span>
+                        </div>
+                        <div class="space-y-2">${pointsHtml}</div>
+                        <div class="flex flex-wrap sm:flex-nowrap gap-2 pt-1">
+                          <select data-select="newPointType" class="px-2.5 py-2 text-xs font-semibold outline-none" style="${inputCss()}">
+                            <option value="check" ${uiState.newPointType === "check" ? "selected" : ""} class="bg-slate-900 text-white">☐ Check</option>
+                            <option value="bullet" ${uiState.newPointType === "bullet" ? "selected" : ""} class="bg-slate-900 text-white">• Bullet</option>
+                            <option value="star" ${uiState.newPointType === "star" ? "selected" : ""} class="bg-slate-900 text-white">★ Highlight</option>
+                          </select>
+                          <input id="journal-point-input" type="text" data-bind="newPointText" value="${esc(uiState.newPointText)}" placeholder="Add a bullet point or takeaway..."
+                            class="flex-1 min-w-[140px] px-3 py-2 text-xs outline-none" style="${inputCss()}"/>
+                          <button data-action="add-jpoint" style="${btnCss("primary")}" class="ios-press px-4 py-2 text-xs font-semibold">Add Point</button>
+                        </div>
+                      </div>
+                    </div>` : ""}
+
+                  <!-- FREEHAND DRAWING SKETCHPAD PANE -->
+                  ${showDraw ? `
+                    <div class="space-y-3 flex flex-col">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold">Drawing & Sketchpad</span>
+                        <div class="flex items-center gap-1.5">
+                          <button data-action="draw-undo" style="${btnCss("secondary")}" class="ios-press px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1" title="Undo">${sfIcon("undo", "w-3.5 h-3.5")}Undo</button>
+                          <button data-action="draw-clear" style="${btnCss("secondary")}" class="ios-press px-2.5 py-1 text-[11px] font-semibold" title="Clear Canvas">Clear</button>
+                          <button data-action="draw-export" style="${btnCss("secondary")}" class="ios-press px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1" title="Save Sketch PNG">${sfIcon("download", "w-3.5 h-3.5")}PNG</button>
+                        </div>
+                      </div>
+
+                      <!-- Apple PencilKit-style Floating Glass Toolbar -->
+                      <div class="p-2.5 rounded-[18px] flex flex-wrap items-center justify-between gap-2.5" style="background:${subSurface};border:1px solid ${hairline};">
+                        <div class="flex items-center gap-1">
+                          <button data-action="set-draw-tool" data-val="pen" style="${btnCss(uiState.drawTool === "pen" ? "primary" : "secondary")}" class="ios-press px-2.5 py-1.5 text-[11px] font-semibold flex items-center gap-1">${sfIcon("pen", "w-3.5 h-3.5")}Pen</button>
+                          <button data-action="set-draw-tool" data-val="highlighter" style="${btnCss(uiState.drawTool === "highlighter" ? "primary" : "secondary")}" class="ios-press px-2.5 py-1.5 text-[11px] font-semibold">Marker</button>
+                          <button data-action="set-draw-tool" data-val="eraser" style="${btnCss(uiState.drawTool === "eraser" ? "primary" : "secondary")}" class="ios-press px-2.5 py-1.5 text-[11px] font-semibold flex items-center gap-1">${sfIcon("eraser", "w-3.5 h-3.5")}Eraser</button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          ${inkColors.map((c) => `
+                            <button data-action="set-draw-color" data-val="${c.hex}" title="${c.name}"
+                              class="w-5 h-5 rounded-full transition-transform ${uiState.drawColor === c.hex ? "scale-125" : ""}"
+                              style="background:${c.hex};border:${uiState.drawColor === c.hex ? "2px solid #ffffff" : "1px solid rgba(255,255,255,0.28)"};box-shadow:${uiState.drawColor === c.hex ? `0 0 8px ${c.hex}` : "none"};"></button>`).join("")}
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px]">
+                          <span style="color:${textSecondary};">Size</span>
+                          <input type="range" min="1" max="22" value="${uiState.drawSize}" data-range="drawSize" class="w-16 accent-sky-400 cursor-pointer"/>
+                        </div>
+                      </div>
+
+                      <!-- Canvas Surface -->
+                      <div class="relative rounded-[20px] overflow-hidden flex-1 min-h-[300px] ${paperClass}" style="background-color:${light ? "rgba(255,255,255,0.75)" : "rgba(5,10,22,0.55)"};border:1px solid ${hairline};">
+                        <canvas id="journal-draw-canvas" class="w-full h-[320px] sm:h-[360px] block cursor-crosshair" style="touch-action:none;"></canvas>
+                      </div>
+                    </div>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderInventoryView() {
+        const { pal, textPrimary, textSecondary, hairline, subSurface, light } = getTokens();
+        const segBtns = [
+          { id: "both", label: "All" },
+          { id: "inventory", label: `Inventory (${state.inventory.length})` },
+          { id: "store", label: `Store (${state.store.length})` }
+        ].map((seg) => `
+          <button data-action="set-inv-sub" data-val="${seg.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all"
+            style="background:${uiState.invSubTab === seg.id ? (light ? "#ffffff" : "rgba(255,255,255,0.16)") : "transparent"};color:${uiState.invSubTab === seg.id ? textPrimary : textSecondary};box-shadow:${uiState.invSubTab === seg.id ? "0 2px 8px rgba(0,0,0,0.15)" : "none"};">
+            ${seg.label}
+          </button>`).join("");
+
+        const invRows = state.inventory.length ? state.inventory.map((item) => `
+          <div class="p-3.5 flex items-center justify-between gap-3" style="border-color:${hairline};">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-sm">${esc(item.name)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold" style="background:${pal.primary}22;color:${pal.primary};">${esc(item.rarity)}</span>
+                <span class="text-xs tabular-nums" style="color:${textSecondary};">×${item.qty}</span>
+              </div>
+              <div class="text-xs mt-0.5" style="color:${textSecondary};">${esc(item.effect)}</div>
+            </div>
+            <button data-action="use-item" data-id="${esc(item.id)}" style="${btnCss(item.equipped ? "secondary" : "primary")}" class="ios-press px-3.5 py-1.5 text-xs font-semibold shrink-0">
+              ${item.type === "WEAPON" ? (item.equipped ? "Equipped" : "Equip") : "Use"}
+            </button>
+          </div>`).join("") : `<div class="p-6 text-center text-xs" style="color:${textSecondary};">No items acquired yet. Earn Gold from Daily Quests or Focus Raids and purchase items in the Store.</div>`;
+
+        const storeRows = state.store.map((sItem) => `
+          <div class="p-3.5 flex items-center justify-between gap-3" style="border-color:${hairline};">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm">${esc(sItem.name)}</div>
+              <div class="text-xs mt-0.5" style="color:${textSecondary};">${esc(sItem.effect)}</div>
+            </div>
+            <button data-action="buy-item" data-id="${esc(sItem.id)}" style="${btnCss("secondary")}" class="ios-press px-3.5 py-1.5 text-xs font-semibold tabular-nums shrink-0">${sItem.cost.toLocaleString()} G</button>
+          </div>`).join("");
+
+        return `
+          <div class="space-y-5 ios-card-enter">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex p-1 rounded-full" style="background:${subSurface};border:1px solid ${hairline};">${segBtns}</div>
+              <div class="px-3.5 py-1.5 rounded-full text-xs font-semibold tabular-nums" style="background:rgba(255,159,10,0.16);color:#ff9f0a;border:1px solid rgba(255,159,10,0.3);">Wallet: ${state.hunter.gold.toLocaleString()} G</div>
+            </div>
+            <div class="grid grid-cols-1 ${uiState.invSubTab === "both" ? "lg:grid-cols-2" : ""} gap-5">
+              ${(uiState.invSubTab === "both" || uiState.invSubTab === "inventory") ? `
+                <div style="${windowCss()}" class="p-5 sm:p-6">
+                  <h2 class="text-lg font-bold tracking-tight mb-4">Hunter Inventory</h2>
+                  <div class="rounded-[18px] overflow-hidden divide-y" style="background:${subSurface};border:1px solid ${hairline};">${invRows}</div>
+                </div>` : ""}
+              ${(uiState.invSubTab === "both" || uiState.invSubTab === "store") ? `
+                <div style="${windowCss()}" class="p-5 sm:p-6 space-y-4">
+                  <h2 class="text-lg font-bold tracking-tight">System Store</h2>
+                  <div class="rounded-[18px] overflow-hidden divide-y" style="background:${subSurface};border:1px solid ${hairline};">${storeRows}</div>
+                  <div class="p-4 rounded-[18px] space-y-2.5" style="background:${subSurface};border:1px solid ${hairline};">
+                    <div class="text-xs font-semibold">Create Custom Reward</div>
+                    <div class="flex gap-2">
+                      <input type="text" data-bind="newStoreItemName" value="${esc(uiState.newStoreItemName)}" placeholder="Reward name" class="flex-1 px-3 py-2 text-xs outline-none" style="${inputCss()}"/>
+                      <input type="number" data-bind="newStoreItemCost" value="${esc(uiState.newStoreItemCost)}" placeholder="Cost" class="w-24 px-3 py-2 text-xs outline-none tabular-nums" style="${inputCss()}"/>
+                    </div>
+                    <input type="text" data-bind="newStoreItemEffect" value="${esc(uiState.newStoreItemEffect)}" placeholder="Effect or description (optional)" class="w-full px-3 py-2 text-xs outline-none" style="${inputCss()}"/>
+                    <button data-action="add-store" style="${btnCss("primary")}" class="ios-press w-full py-2 text-xs font-semibold">Add to Store</button>
+                  </div>
+                </div>` : ""}
+            </div>
+          </div>`;
+      }
+
+      function renderShadowsView() {
+        const { pal, textSecondary, hairline, subSurface } = getTokens();
+        const shadowCards = state.shadows.map((sh) => `
+          <div style="${windowCss()}opacity:${sh.unlocked ? "1" : "0.72"};" class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] px-2.5 py-0.5 rounded-full font-semibold" style="background:${pal.primary}22;color:${pal.primary};">${esc(sh.grade)}</span>
+                <span class="text-[11px] font-semibold flex items-center gap-1.5" style="color:${sh.unlocked ? "#30d158" : textSecondary};">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background:${sh.unlocked ? "#30d158" : textSecondary};"></span>
+                  ${sh.unlocked ? "Summoned" : "Dormant"}
+                </span>
+              </div>
+              ${sh.imageUrl ? `<img src="${sh.imageUrl}" alt="${esc(sh.name)}" class="w-full h-36 object-cover rounded-[16px] mb-3"/>` : ""}
+              <h4 class="text-lg font-bold tracking-tight">${esc(sh.name)}</h4>
+              <p class="text-xs" style="color:${textSecondary};">${esc(sh.title)}</p>
+              <div class="mt-3 px-3 py-1.5 rounded-[12px] text-xs font-semibold inline-block" style="background:${subSurface};color:${pal.primary};">${esc(sh.bonus)}</div>
+              <p class="text-xs italic mt-2.5 leading-relaxed" style="color:${textSecondary};">“${esc(sh.quote)}”</p>
+            </div>
+            <button data-action="toggle-shadow" data-id="${esc(sh.id)}" style="${btnCss(sh.unlocked ? "secondary" : "primary")}" class="ios-press w-full mt-4 py-2 text-xs font-semibold">
+              ${sh.unlocked ? "Return to Shadow" : "ARISE"}
+            </button>
+          </div>`).join("");
+
+        return `
+          <div class="space-y-5 ios-card-enter">
+            <div style="${windowCss()}" class="p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider" style="color:${pal.primary};">Monarch's Legion • Shadow Extraction</span>
+                  <h2 class="text-2xl font-bold tracking-tight mt-0.5">Shadow Army</h2>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${subSurface};border:1px solid ${hairline};">${state.shadows.filter((s) => s.unlocked).length} / ${state.shadows.length} Summoned</span>
+              </div>
+              <div class="p-4 rounded-[20px] space-y-3" style="background:${subSurface};border:1px solid ${hairline};">
+                <div class="text-xs font-semibold">Arise Forge — Extract Custom Shadow</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  <input type="text" data-bind="shadowName" value="${esc(uiState.shadowName)}" placeholder="Name (e.g. IRON, KAISEL)" class="px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                  <input type="text" data-bind="shadowTitle" value="${esc(uiState.shadowTitle)}" placeholder="Title / Class" class="px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                  <select data-select="shadowGrade" class="px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}">
+                    ${["ELITE", "KNIGHT", "COMMANDER", "MARSHAL", "GRAND MARSHAL"].map((g) => `<option value="${g}" ${uiState.shadowGrade === g ? "selected" : ""} class="bg-slate-900 text-white">${g} GRADE</option>`).join("")}
+                  </select>
+                  <input type="text" data-bind="shadowBonus" value="${esc(uiState.shadowBonus)}" placeholder="Passive bonus" class="px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                  <input type="text" data-bind="shadowQuote" value="${esc(uiState.shadowQuote)}" placeholder="Battle cry quote" class="px-3.5 py-2.5 text-xs outline-none" style="${inputCss()}"/>
+                  <label class="px-3.5 py-2.5 text-xs flex items-center justify-center cursor-pointer font-semibold rounded-[13px]" style="background:${pal.primary}1c;color:${pal.primary};border:1px solid ${pal.primary}38;">
+                    ${uiState.shadowImageUrl ? "Portrait Ready ✓" : "Upload Portrait (Optional)"}
+                    <input type="file" accept="image/*" class="hidden" data-upload="shadow"/>
+                  </label>
+                </div>
+                <button data-action="create-shadow" style="${btnCss("primary")}" class="ios-press w-full py-2.5 text-xs font-semibold">ARISE — Extract & Summon Shadow</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${shadowCards}</div>
+          </div>`;
+      }
+
+      function renderArchitectView() {
+        const { pal, textSecondary, hairline, subSurface, light } = getTokens();
+
+        const themeGrid = Object.entries(COLOR_PRESETS).map(([key, p]) => {
+          const selected = state.ui.preset === key;
+          return `
+            <button data-action="set-preset" data-val="${key}" class="ios-press p-3 rounded-[16px] text-left flex items-center gap-2.5"
+              style="background:${subSurface};border:${selected ? `1.5px solid ${p.primary}` : `1px solid ${hairline}`};box-shadow:${selected ? `0 0 0 3px ${p.primary}22` : "none"};">
+              <span class="w-5 h-5 rounded-full shrink-0" style="background:linear-gradient(135deg,${p.primary},${p.secondary});box-shadow:0 2px 8px ${p.primary}55;"></span>
+              <span class="text-xs font-semibold truncate">${esc(p.name)}</span>
+            </button>`;
+        }).join("");
+
+        return `
+          <div class="space-y-5 ios-card-enter">
+            <div style="${windowCss()}" class="p-5 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color:${hairline};">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider" style="color:${pal.primary};">System Settings</span>
+                  <h2 class="text-2xl font-bold tracking-tight mt-0.5">System Architect</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex p-1 rounded-full" style="background:${subSurface};border:1px solid ${hairline};">
+                    <button data-action="set-appearance" data-val="dark" class="px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5"
+                      style="background:${!light ? "rgba(255,255,255,0.16)" : "transparent"};color:${!light ? "#ffffff" : textSecondary};">${sfIcon("moon", "w-3.5 h-3.5")}Dark Glass</button>
+                    <button data-action="set-appearance" data-val="light" class="px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5"
+                      style="background:${light ? "#ffffff" : "transparent"};color:${light ? "#0f172a" : textSecondary};box-shadow:${light ? "0 2px 8px rgba(0,0,0,0.08)" : "none"};">${sfIcon("sun", "w-3.5 h-3.5")}Light Glass</button>
+                  </div>
+                  <button data-action="reset-progress" style="${btnCss("danger")}" class="ios-press px-3.5 py-2 text-xs font-semibold">Reset to Lv. 1</button>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold mb-3">Liquid Glass Accent & Wallpaper</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">${themeGrid}</div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-[20px] space-y-2" style="background:${subSurface};border:1px solid ${hairline};">
+                  <h3 class="text-sm font-semibold mb-1">Experience</h3>
+                  <div class="divide-y" style="border-color:${hairline};">
+                    <div class="flex items-center justify-between py-2.5"><span class="text-xs font-medium">Ambient Mana Particles</span>${iosSwitchHtml("toggle-particles", state.ui.particles)}</div>
+                    <div class="flex items-center justify-between py-2.5" style="border-color:${hairline};"><span class="text-xs font-medium">Sound & Taptic Feedback</span>${iosSwitchHtml("toggle-sound", state.ui.soundEnabled)}</div>
+                    <div class="flex items-center justify-between py-2.5" style="border-color:${hairline};"><span class="text-xs font-medium">Retro HUD Scanlines</span>${iosSwitchHtml("toggle-scanlines", state.ui.scanlines)}</div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-[20px] space-y-3" style="background:${subSurface};border:1px solid ${hairline};">
+                  <h3 class="text-sm font-semibold">Material & Font</h3>
+                  <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div>
+                      <label class="block mb-1 font-medium" style="color:${textSecondary};">Card Style</label>
+                      <select data-select="windowStyle" class="w-full p-2.5 outline-none" style="${inputCss()}">
+                        <option value="liquidGlass" ${state.ui.windowStyle === "liquidGlass" ? "selected" : ""} class="bg-slate-900 text-white">Liquid Glass</option>
+                        <option value="angular" ${state.ui.windowStyle === "angular" ? "selected" : ""} class="bg-slate-900 text-white">Angular HUD</option>
+                        <option value="brutal" ${state.ui.windowStyle === "brutal" ? "selected" : ""} class="bg-slate-900 text-white">Sharp Grid</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block mb-1 font-medium" style="color:${textSecondary};">Font</label>
+                      <select data-select="fontFamily" class="w-full p-2.5 outline-none" style="${inputCss()}">
+                        ${FONT_OPTIONS.map((f) => `<option value='${esc(f.id)}' ${state.ui.fontFamily === f.id ? "selected" : ""} class="bg-slate-900 text-white">${esc(f.name)}</option>`).join("")}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block mb-1 font-medium" style="color:${textSecondary};">Button Shape</label>
+                      <select data-select="btnShape" class="w-full p-2.5 outline-none" style="${inputCss()}">
+                        <option value="capsule" ${state.ui.btnShape === "capsule" ? "selected" : ""} class="bg-slate-900 text-white">Pill</option>
+                        <option value="rounded" ${state.ui.btnShape === "rounded" ? "selected" : ""} class="bg-slate-900 text-white">Rounded</option>
+                        <option value="sharp" ${state.ui.btnShape === "sharp" ? "selected" : ""} class="bg-slate-900 text-white">Sharp</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block mb-1 font-medium" style="color:${textSecondary};">Button Finish</label>
+                      <select data-select="btnShader" class="w-full p-2.5 outline-none" style="${inputCss()}">
+                        <option value="liquidGlass" ${state.ui.btnShader === "liquidGlass" ? "selected" : ""} class="bg-slate-900 text-white">Glass</option>
+                        <option value="solid" ${state.ui.btnShader === "solid" ? "selected" : ""} class="bg-slate-900 text-white">Solid</option>
+                        <option value="wireframe" ${state.ui.btnShader === "wireframe" ? "selected" : ""} class="bg-slate-900 text-white">Outline</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="pt-1">
+                    <div class="flex justify-between text-xs mb-1">
+                      <span style="color:${textSecondary};">Glass Frost Blur</span>
+                      <span class="font-semibold tabular-nums">${state.ui.glassBlur}px</span>
+                    </div>
+                    <input type="range" min="8" max="44" value="${state.ui.glassBlur}" data-range="glassBlur" class="w-full accent-sky-400 cursor-pointer"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>`;
+      }
+
+      // --- MODALS & SHEETS ---
+      function renderModals() {
+        const { pal, textPrimary, textSecondary, hairline, subSurface, inputBg, light } = getTokens();
+        let html = "";
+
+        if (uiState.showSpotlight) {
+          html += `
+            <div data-action="close-spotlight" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-start justify-center pt-20 p-4">
+              <div data-stop="1" style="${windowCss(true)}" class="max-w-lg w-full p-4 space-y-3 ios-card-enter">
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-[16px]" style="background:${inputBg};">
+                  ${sfIcon("search", "w-4 h-4 opacity-60")}
+                  <input id="spotlight-input" type="text" data-bind="commandInput" value="${esc(uiState.commandInput)}" placeholder='Type a directive ("ARISE", "LEVEL UP", "RECOVER")...' class="flex-1 bg-transparent text-sm outline-none" style="color:${textPrimary};"/>
+                  <button data-action="run-cmd" style="${btnCss("primary")}" class="ios-press px-3.5 py-1.5 text-xs font-semibold">Run</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5 px-1">
+                  ${["ARISE", "LEVEL UP", "RECOVER", "CLAIM", "JOURNAL", "STATUS", "PENALTY"].map((cmd) => `<button data-action="quick-cmd" data-val="${cmd}" style="${btnCss("secondary")}" class="ios-press px-3 py-1 text-[11px] font-semibold">${cmd}</button>`).join("")}
+                </div>
+              </div>
+            </div>`;
+        }
+
+        if (uiState.showControl) {
+          html += `
+            <div data-action="close-control" class="fixed inset-0 z-40">
+              <div data-stop="1" class="fixed right-4 top-16 z-50 w-72 p-5 space-y-4 ios-card-enter" style="${windowCss(true)}">
+                <div class="flex justify-between items-center pb-2.5 border-b" style="border-color:${hairline};">
+                  <span class="text-sm font-bold tracking-tight">Quick Controls</span>
+                  <button data-action="close-control" class="w-7 h-7 rounded-full flex items-center justify-center" style="background:${subSurface};">${sfIcon("close", "w-3.5 h-3.5")}</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button data-action="set-appearance" data-val="${light ? "dark" : "light"}" class="ios-press p-3 rounded-[16px] text-left flex flex-col gap-1.5" style="background:${subSurface};border:1px solid ${hairline};">
+                    ${sfIcon(light ? "sun" : "moon", "w-4 h-4")}
+                    <span class="text-xs font-semibold">${light ? "Light Glass" : "Dark Glass"}</span>
+                  </button>
+                  <button data-action="toggle-all-windows" class="ios-press p-3 rounded-[16px] text-left flex flex-col gap-1.5" style="background:${state.ui.allWindowsView ? `${pal.primary}22` : subSurface};border:1px solid ${state.ui.allWindowsView ? pal.primary : hairline};">
+                    ${sfIcon("architect", "w-4 h-4")}
+                    <span class="text-xs font-semibold">${state.ui.allWindowsView ? "All Panels" : "Single Tab"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        if (uiState.showQuestModal) {
+          html += `
+            <div data-action="close-quest-modal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex items-center justify-center p-4">
+              <div data-stop="1" style="${windowCss(true)}" class="max-w-md w-full p-6 space-y-4 ios-card-enter">
+                <div class="flex justify-between items-center pb-3 border-b" style="border-color:${hairline};">
+                  <h3 class="text-base font-bold tracking-tight">Customize Quest</h3>
+                  <button data-action="close-quest-modal" class="w-7 h-7 rounded-full flex items-center justify-center" style="background:${subSurface};">${sfIcon("close", "w-3.5 h-3.5")}</button>
+                </div>
+                <div class="space-y-3 text-xs">
+                  <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Quest Title</label><input type="text" data-bind="editQTitle" value="${esc(uiState.editQTitle)}" class="w-full p-2.5 outline-none" style="${inputCss()}"/></div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Target</label><input type="number" data-bind="editQTarget" value="${esc(uiState.editQTarget)}" class="w-full p-2.5 outline-none tabular-nums" style="${inputCss()}"/></div>
+                    <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Unit</label><input type="text" data-bind="editQUnit" value="${esc(uiState.editQUnit)}" class="w-full p-2.5 outline-none" style="${inputCss()}"/></div>
+                    <div><label class="block mb-1 font-medium" style="color:${textSecondary};">XP Reward</label><input type="number" data-bind="editQXp" value="${esc(uiState.editQXp)}" class="w-full p-2.5 outline-none tabular-nums" style="${inputCss()}"/></div>
+                    <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Gold Reward</label><input type="number" data-bind="editQGold" value="${esc(uiState.editQGold)}" class="w-full p-2.5 outline-none tabular-nums" style="${inputCss()}"/></div>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button data-action="save-quest-edit" style="${btnCss("primary")}" class="ios-press flex-1 py-2.5 text-xs font-semibold">Save Quest</button>
+                  <button data-action="close-quest-modal" style="${btnCss("secondary")}" class="ios-press px-4 py-2.5 text-xs font-semibold">Cancel</button>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        if (uiState.showIdModal) {
+          html += `
+            <div data-action="close-id" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex items-center justify-center p-4">
+              <div data-stop="1" style="${windowCss(true)}" class="max-w-md w-full p-6 space-y-4 ios-card-enter">
+                <div class="flex justify-between items-center pb-3 border-b" style="border-color:${hairline};">
+                  <h3 class="text-base font-bold tracking-tight">Edit Hunter Profile</h3>
+                  <button data-action="close-id" class="w-7 h-7 rounded-full flex items-center justify-center" style="background:${subSurface};">${sfIcon("close", "w-3.5 h-3.5")}</button>
+                </div>
+                <div class="space-y-3 text-xs">
+                  <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Hunter Name</label><input type="text" data-hunter="name" value="${esc(state.hunter.name)}" class="w-full p-2.5 outline-none" style="${inputCss()}"/></div>
+                  <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Job / Class</label><input type="text" data-hunter="job" value="${esc(state.hunter.job)}" class="w-full p-2.5 outline-none" style="${inputCss()}"/></div>
+                  <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Title</label><input type="text" data-hunter="title" value="${esc(state.hunter.title)}" class="w-full p-2.5 outline-none" style="${inputCss()}"/></div>
+                  <div><label class="block mb-1 font-medium" style="color:${textSecondary};">Hunter ID Portrait</label><input type="file" accept="image/*" data-upload="hunter" class="w-full text-xs"/></div>
+                </div>
+                <button data-action="save-id" style="${btnCss("primary")}" class="ios-press w-full py-2.5 text-xs font-semibold">Save Changes</button>
+              </div>
+            </div>`;
+        }
+
+        if (uiState.showGoogleModal) {
+          const hasFb = !!getFirebaseConfig();
+          html += `
+            <div data-action="close-google" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+              <div data-stop="1" style="${windowCss(true)}" class="max-w-md w-full p-6 space-y-4 my-6 ios-card-enter">
+                <div class="flex justify-between items-center pb-3 border-b" style="border-color:${hairline};">
+                  <h3 class="text-base font-bold tracking-tight">Cloud Vault (Firebase Sync)</h3>
+                  <button data-action="close-google" class="w-7 h-7 rounded-full flex items-center justify-center" style="background:${subSurface};">${sfIcon("close", "w-3.5 h-3.5")}</button>
+                </div>
+
+                ${hasFb ? `
+                  <div class="p-3.5 rounded-[16px] space-y-2.5 text-xs" style="background:${subSurface};border:1px solid ${hairline};">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold" style="color:#30d158;">● Cloud Database Connected</span>
+                      ${state.googleVault.lastSynced ? `<span class="text-[11px]" style="color:${textSecondary};">Synced ${esc(state.googleVault.lastSynced)}</span>` : ""}
+                    </div>
+                    ${fbUser ? `
+                      <div class="text-xs" style="color:${textSecondary};">Signed in as <strong>${esc(fbUser.email)}</strong>. Your progress is backed up to Cloud Firestore.</div>
+                      <button data-action="cloud-signout" style="${btnCss("secondary")}" class="ios-press w-full py-2 text-xs font-semibold">Sign Out</button>
+                    ` : `
+                      <button data-action="cloud-signin" style="${btnCss("primary")}" class="ios-press w-full py-2.5 text-xs font-semibold">Sign in with Google (Cloud Sync)</button>
+                    `}
+                  </div>
+                ` : `
+                  <div class="p-3.5 rounded-[16px] space-y-2 text-xs" style="background:${subSurface};border:1px solid ${hairline};">
+                    <div class="font-semibold" style="color:${pal.primary};">Connect Firebase Cloud Database</div>
+                    <p style="color:${textSecondary};">Paste your <code>firebaseConfig</code> JSON from Firebase Console below so users can sign in with Google and keep their data even after uninstalling:</p>
+                    <textarea data-bind="firebaseCfgInput" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full p-2.5 text-[11px] font-mono outline-none" style="${inputCss()}">${esc(uiState.firebaseCfgInput)}</textarea>
+                    <button data-action="save-fb-config" style="${btnCss("primary")}" class="ios-press w-full py-2 text-xs font-semibold">Connect Firebase</button>
+                  </div>
+                `}
+
+                <div class="pt-2 border-t space-y-3 text-xs" style="border-color:${hairline};">
+                  <div class="font-semibold" style="color:${textSecondary};">Offline Device Vault</div>
+                  <div><input type="email" data-bind="gEmail" value="${esc(uiState.gEmail)}" placeholder="hunter@gmail.com" class="w-full p-2.5 outline-none" style="${inputCss()}"/></div>
+                  <div class="flex gap-2">
+                    <button data-action="bind-vault" style="${btnCss("secondary")}" class="ios-press flex-1 py-2 text-xs font-semibold">Save Local</button>
+                    <button data-action="restore-vault" style="${btnCss("secondary")}" class="ios-press flex-1 py-2 text-xs font-semibold">Restore Local</button>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        return html;
+      }
+
+      // --- PARTICLE CANVAS LOOP ---
+      let particleAnimId = null;
+      function startParticles() {
+        if (particleAnimId) cancelAnimationFrame(particleAnimId);
+        const canvas = document.getElementById("mana-particles");
+        if (!canvas || !state.ui.particles) return;
+        const ctx = canvas.getContext("2d");
+        const { pal, light } = getTokens();
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
+        const count = Math.min(40, state.ui.particleCount || 28);
+        const pts = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: -Math.random() * 0.45 - 0.1,
+          size: Math.random() * 2 + 0.7,
+          alpha: Math.random() * 0.38 + 0.12
+        }));
+        const step = () => {
+          if (!document.getElementById("mana-particles")) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const p of pts) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = pal.primary;
+            ctx.globalAlpha = light ? p.alpha * 0.6 : p.alpha;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = pal.primary;
+            ctx.fill();
+          }
+          particleAnimId = requestAnimationFrame(step);
+        };
+        step();
+      }
+
+      // --- MAIN RENDER ---
+      function render() {
+        const { light, pal, textPrimary, textSecondary, hairline } = getTokens();
+        document.body.style.backgroundColor = light ? (pal.lightBg || "#eef4ff") : pal.bg;
+        document.body.style.color = textPrimary;
+        document.body.style.fontFamily = state.ui.fontFamily;
+
+        const navTabs = [
+          { id: "status", label: "Status", icon: "status" },
+          { id: "quests", label: "Quests", icon: "quests" },
+          { id: "journal", label: "Journal", icon: "journal" },
+          { id: "inventory", label: "Vault", icon: "inventory" },
+          { id: "shadows", label: "Shadows", icon: "shadows" },
+          { id: "architect", label: "Architect", icon: "architect" }
+        ];
+
+        const activeContent = state.ui.allWindowsView
+          ? `<div class="space-y-8">${renderStatusView()}${renderQuestsView()}${renderJournalView()}${renderInventoryView()}${renderShadowsView()}${renderArchitectView()}</div>`
+          : uiState.activeTab === "status"
+          ? renderStatusView()
+          : uiState.activeTab === "quests"
+          ? renderQuestsView()
+          : uiState.activeTab === "journal"
+          ? renderJournalView()
+          : uiState.activeTab === "inventory"
+          ? renderInventoryView()
+          : uiState.activeTab === "shadows"
+          ? renderShadowsView()
+          : renderArchitectView();
+
+        const islandText = uiState.toast
+          ? uiState.toast.msg
+          : uiState.dungeonRunning
+          ? `Instant Dungeon Active • ${String(Math.floor(uiState.dungeonSecondsLeft / 60)).padStart(2, "0")}:${String(uiState.dungeonSecondsLeft % 60).padStart(2, "0")}`
+          : "";
+
+        const root = document.getElementById("app-root");
+        root.innerHTML = `
+          <div class="min-h-screen relative transition-colors duration-500 ${state.ui.scanlines ? "scanlines" : ""}">
+            <!-- Atmospheric Wallpaper Orbs -->
+            <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+              <div class="orb-a absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full blur-[110px]" style="background:${pal.primary};opacity:${light ? 0.28 : 0.22};"></div>
+              <div class="orb-b absolute top-1/3 -right-24 w-[440px] h-[440px] rounded-full blur-[120px]" style="background:${pal.secondary};opacity:${light ? 0.24 : 0.2};"></div>
+              <div class="orb-a absolute -bottom-32 left-1/3 w-[380px] h-[380px] rounded-full blur-[120px]" style="background:${pal.accent};opacity:${light ? 0.2 : 0.14};"></div>
+            </div>
+
+            ${state.ui.particles ? `<canvas id="mana-particles" class="fixed inset-0 pointer-events-none z-0"></canvas>` : ""}
+
+            <!-- Dynamic Island Live Activity / Toast -->
+            ${islandText ? `
+              <div class="fixed top-3 left-1/2 z-50 ios-island-anim max-w-[92vw]">
+                <div class="flex items-center gap-3 px-4 py-2 rounded-full text-white shadow-2xl"
+                  style="background:rgba(10,12,18,0.88);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,0.16);box-shadow:0 12px 32px rgba(0,0,0,0.45);">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${uiState.toast?.type === "danger" ? "#ff453a" : uiState.toast?.type === "levelup" ? "#30d158" : pal.primary};"></span>
+                  <span id="island-live-text" class="text-xs font-medium truncate max-w-[260px] sm:max-w-md">${esc(islandText)}</span>
+                  ${uiState.toast ? `<button data-action="close-toast" class="text-white/60 hover:text-white text-xs pl-1">✕</button>` : ""}
+                </div>
+              </div>` : ""}
+
+            <!-- Cinematic Glass Banner -->
+            ${uiState.banner ? `
+              <div class="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-black/45 backdrop-blur-md p-4">
+                <div class="max-w-lg w-full py-9 px-8 text-center rounded-[32px] cinematic-banner"
+                  style="background:linear-gradient(150deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 24px 70px rgba(0,0,0,0.55),0 0 60px ${pal.primary}44;">
+                  <div class="text-3xl sm:text-5xl font-bold tracking-tight text-white">${esc(uiState.banner.title)}</div>
+                  <div class="text-sm sm:text-base font-medium mt-2" style="color:${pal.accent};">${esc(uiState.banner.subtitle)}</div>
+                </div>
+              </div>` : ""}
+
+            <!-- iOS Translucent Top Navigation Bar -->
+            <header class="sticky top-0 z-30 border-b" style="background:${light ? "rgba(255,255,255,0.72)" : "rgba(10,14,24,0.6)"};backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border-color:${hairline};">
+              <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <button data-action="open-id" title="Hunter ID & Photo (${esc(state.hunter.name)})"
+                    class="ios-press relative w-10 h-10 rounded-[12px] overflow-hidden shrink-0 flex items-center justify-center"
+                    style="background:linear-gradient(145deg,${pal.primary}44,${pal.secondary}33);border:1.5px solid rgba(255,255,255,0.36);box-shadow:inset 0 1px 0 rgba(255,255,255,0.45),0 6px 18px ${pal.primary}33;">
+                    ${state.hunter.avatarUrl
+                      ? `<img src="${state.hunter.avatarUrl}" alt="${esc(state.hunter.name)}" class="w-full h-full object-cover"/>`
+                      : `<span class="text-xs font-bold tracking-tight" style="color:${textPrimary};">${esc(state.hunter.name.trim().split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase() || "ID")}</span>`}
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">${esc(state.ui.systemTitle)}</h1>
+                    </div>
+                    <p class="text-[11px] truncate" style="color:${textSecondary};">Lv. ${state.hunter.level} • ${esc(state.hunter.rank)}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <button data-action="open-spotlight" style="${btnCss("secondary")}" class="ios-press px-3 py-1.5 text-xs font-medium flex items-center gap-1.5" title="Spotlight (⌘K)">
+                    ${sfIcon("search", "w-3.5 h-3.5")}<span class="hidden md:inline">Spotlight</span><span class="hidden lg:inline text-[10px] opacity-60 ml-1">⌘K</span>
+                  </button>
+                  <button data-action="toggle-control" style="${btnCss("secondary")}" class="ios-press p-2 sm:px-3 sm:py-1.5 text-xs font-semibold flex items-center gap-1" title="Control Center">
+                    ${sfIcon(light ? "sun" : "moon", "w-3.5 h-3.5")}<span class="hidden sm:inline">Control</span>
+                  </button>
+                  <button data-action="open-google" style="${btnCss("primary")}" class="ios-press p-2 sm:px-3 sm:py-1.5 text-xs font-semibold flex items-center gap-1.5" title="Cloud Vault">
+                    ${sfIcon("cloud", "w-3.5 h-3.5")}<span class="hidden sm:inline">${state.googleVault.bound ? esc(state.googleVault.email.split("@")[0]) : "Vault"}</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="max-w-6xl mx-auto px-4 pt-5 pb-28 relative z-10">
+              ${activeContent}
+            </main>
+
+            <!-- Floating iOS 26 Liquid Glass Tab Bar -->
+            <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-20px)] max-w-lg">
+              <div class="flex items-center justify-between p-1.5 rounded-full"
+                style="background:${light ? "linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.68))" : "linear-gradient(180deg,rgba(28,34,48,0.8),rgba(16,20,30,0.74))"};backdrop-filter:blur(32px) saturate(210%);-webkit-backdrop-filter:blur(32px) saturate(210%);border:${light ? "1px solid rgba(255,255,255,0.92)" : "1px solid rgba(255,255,255,0.16)"};box-shadow:${light ? "inset 0 1px 0 rgba(255,255,255,0.95),0 14px 36px rgba(15,23,42,0.14)" : "inset 0 1px 0 rgba(255,255,255,0.24),0 16px 40px rgba(0,0,0,0.55)"};">
+                ${navTabs.map((tab) => {
+                  const isActive = uiState.activeTab === tab.id && !state.ui.allWindowsView;
+                  return `
+                    <button data-action="set-tab" data-val="${tab.id}" class="ios-press flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all"
+                      style="background:${isActive ? (light ? `${pal.primary}1e` : "rgba(255,255,255,0.13)") : "transparent"};color:${isActive ? pal.primary : textSecondary};box-shadow:${isActive ? "inset 0 1px 0 rgba(255,255,255,0.22)" : "none"};">
+                      ${sfIcon(tab.icon, "w-[19px] h-[19px]")}
+                      <span class="text-[10px] font-semibold mt-0.5 leading-none">${tab.label}</span>
+                    </button>`;
+                }).join("")}
+              </div>
+            </nav>
+
+            ${renderModals()}
+          </div>`;
+
+        startParticles();
+        initJournalCanvas();
+        if (uiState.showSpotlight) {
+          const inp = document.getElementById("spotlight-input");
+          if (inp) inp.focus();
+        }
+      }
+
+
+      // --- JOURNAL FREEHAND DRAWING ENGINE ---
+      function initJournalCanvas() {
+        const canvas = document.getElementById("journal-draw-canvas");
+        if (!canvas) return;
+        const entry = getActiveJournal();
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = Math.max(280, Math.floor(rect.height));
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        if (entry.drawing) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, w, h);
+          };
+          img.src = entry.drawing;
+        }
+
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const getPos = (ev) => {
+          const r = canvas.getBoundingClientRect();
+          return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+        };
+
+        canvas.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault();
+          canvas.setPointerCapture(ev.pointerId);
+          // Snapshot for Undo
+          try {
+            uiState.drawUndoStack.push(canvas.toDataURL("image/png"));
+            if (uiState.drawUndoStack.length > 20) uiState.drawUndoStack.shift();
+          } catch (e) {}
+          drawing = true;
+          const pos = getPos(ev);
+          lastX = pos.x;
+          lastY = pos.y;
+          ctx.beginPath();
+          ctx.arc(lastX, lastY, Math.max(1, (uiState.drawTool === "highlighter" ? uiState.drawSize * 2.4 : uiState.drawSize) / 2), 0, Math.PI * 2);
+          if (uiState.drawTool === "eraser") {
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.fillStyle = "rgba(0,0,0,1)";
+          } else {
+            ctx.globalCompositeOperation = "source-over";
+            ctx.globalAlpha = uiState.drawTool === "highlighter" ? 0.28 : 1;
+            ctx.fillStyle = uiState.drawColor;
+          }
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        });
+
+        canvas.addEventListener("pointermove", (ev) => {
+          if (!drawing) return;
+          ev.preventDefault();
+          const pos = getPos(ev);
+          ctx.beginPath();
+          ctx.moveTo(lastX, lastY);
+          ctx.lineTo(pos.x, pos.y);
+          if (uiState.drawTool === "eraser") {
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.lineWidth = Math.max(12, uiState.drawSize * 3);
+            ctx.strokeStyle = "rgba(0,0,0,1)";
+            ctx.globalAlpha = 1;
+          } else if (uiState.drawTool === "highlighter") {
+            ctx.globalCompositeOperation = "source-over";
+            ctx.lineWidth = Math.max(10, uiState.drawSize * 3);
+            ctx.strokeStyle = uiState.drawColor;
+            ctx.globalAlpha = 0.28;
+          } else {
+            ctx.globalCompositeOperation = "source-over";
+            ctx.lineWidth = uiState.drawSize;
+            ctx.strokeStyle = uiState.drawColor;
+            ctx.globalAlpha = 1;
+          }
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          lastX = pos.x;
+          lastY = pos.y;
+        });
+
+        const endStroke = () => {
+          if (!drawing) return;
+          drawing = false;
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = 1;
+          try {
+            entry.drawing = canvas.toDataURL("image/png");
+            saveState();
+          } catch (e) {}
+        };
+        canvas.addEventListener("pointerup", endStroke);
+        canvas.addEventListener("pointercancel", endStroke);
+      }
+
+      // Dynamic PWA Manifest injection for Android/iOS/PC installability
+      (function injectDynamicManifest() {
+        try {
+          const manifestObj = {
+            name: "THE SYSTEM — Solo Leveling iOS Liquid Glass",
+            short_name: "THE SYSTEM",
+            description: "Apple Liquid Glass Solo Leveling HUD, Daily Quests, Shadow Army & Physical Journal.",
+            start_url: "./",
+            display: "standalone",
+            orientation: "portrait-primary",
+            background_color: "#050914",
+            theme_color: "#38bdf8",
+            icons: [
+              {
+                src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23050914'/><polygon points='256,48 444,152 444,360 256,464 68,360 68,152' fill='none' stroke='%2338bdf8' stroke-width='22'/><path d='M328,170 L198,170 L168,228 L344,284 L314,342 L184,342' fill='none' stroke='%2364d2ff' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+                sizes: "512x512",
+                type: "image/svg+xml",
+                purpose: "any maskable"
+              }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const link = document.createElement("link");
+          link.rel = "manifest";
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {}
+      })();
+      // --- DELEGATED EVENT LISTENERS ---
+      const rootEl = document.getElementById("app-root");
+
+      rootEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const stopParent = e.target.closest("[data-stop]");
+        if (stopParent && !stopParent.contains(btn)) return;
+
+        const action = btn.dataset.action;
+        const val = btn.dataset.val;
+        const id = btn.dataset.id;
+
+        switch (action) {
+          case "set-tab":
+            uiState.activeTab = val;
+            state.ui.allWindowsView = false;
+            triggerFeedback("click");
+            render();
+            break;
+          case "set-inv-sub":
+            uiState.invSubTab = val;
+            triggerFeedback("click");
+            render();
+            break;
+          case "alloc-stat": {
+            const delta = Number(btn.dataset.delta);
+            if (delta > 0 && state.hunter.ap < delta) {
+              notify("Insufficient Ability Points (AP).", "danger");
+              return;
+            }
+            state.hunter.ap -= delta;
+            state.hunter.stats = state.hunter.stats.map((s) => (s.id === id ? { ...s, val: Math.max(1, s.val + delta) } : s));
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          }
+          case "remove-stat":
+            state.hunter.stats = state.hunter.stats.filter((s) => s.id !== id);
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          case "add-stat":
+            if (!uiState.newStatName.trim()) return;
+            state.hunter.stats.push({
+              id: "st_" + Date.now(),
+              name: uiState.newStatName.trim().toUpperCase(),
+              val: 0,
+              desc: uiState.newStatDesc.trim() || "Custom Hunter Attribute"
+            });
+            uiState.newStatName = "";
+            uiState.newStatDesc = "";
+            saveState();
+            notify("Custom attribute added to Status.");
+            break;
+          case "quest-prog": {
+            const delta = Number(btn.dataset.delta);
+            if (delta > 0) {
+              state.hunter.fatigue = Math.min(100, (state.hunter.fatigue || 0) + 3);
+            }
+            let rewardToGive = null;
+            state.quests = state.quests.map((q) => {
+              if (q.id !== id) return q;
+              const nextCur = Math.max(0, Math.min(q.target, q.current + delta));
+              if (delta < 0 && nextCur === 0) {
+                return { ...q, current: 0, claimed: false };
+              }
+              if (nextCur >= q.target && !q.claimed) {
+                rewardToGive = { xp: q.xp, gold: q.gold, title: q.title };
+                return { ...q, current: nextCur, claimed: true };
+              }
+              return { ...q, current: nextCur };
+            });
+            saveState();
+            if (rewardToGive) {
+              gainRewards(rewardToGive.xp, rewardToGive.gold, `${rewardToGive.title} Cleared`);
+            } else {
+              triggerFeedback("click");
+              render();
+            }
+            break;
+          }
+          case "edit-quest": {
+            const q = state.quests.find((item) => item.id === id);
+            if (!q) return;
+            uiState.editingQuestId = q.id;
+            uiState.editQTitle = q.title;
+            uiState.editQTarget = q.target;
+            uiState.editQUnit = q.unit;
+            uiState.editQXp = q.xp;
+            uiState.editQGold = q.gold;
+            uiState.showQuestModal = true;
+            render();
+            break;
+          }
+          case "close-quest-modal":
+            uiState.showQuestModal = false;
+            uiState.editingQuestId = null;
+            render();
+            break;
+          case "save-quest-edit": {
+            const qId = uiState.editingQuestId;
+            state.quests = state.quests.map((q) => {
+              if (q.id !== qId) return q;
+              const newTarget = Math.max(1, Number(uiState.editQTarget) || q.target);
+              return {
+                ...q,
+                title: uiState.editQTitle.trim() || q.title,
+                target: newTarget,
+                current: Math.min(q.current, newTarget),
+                unit: uiState.editQUnit.trim() || q.unit,
+                xp: Math.max(0, Number(uiState.editQXp) || 0),
+                gold: Math.max(0, Number(uiState.editQGold) || 0)
+              };
+            });
+            uiState.showQuestModal = false;
+            uiState.editingQuestId = null;
+            saveState();
+            notify("Quest updated.", "levelup");
+            break;
+          }
+          case "del-quest":
+            state.quests = state.quests.filter((q) => q.id !== id);
+            saveState();
+            notify("Quest removed.");
+            break;
+          case "claim-daily":
+            claimDailyReward();
+            break;
+          case "ai-quest": {
+            const pick = AI_QUEST_TEMPLATES[Math.floor(Math.random() * AI_QUEST_TEMPLATES.length)];
+            state.quests.push({
+              id: "aiq_" + Date.now(),
+              title: `Quick Quest: ${pick.title}`,
+              target: pick.target,
+              current: 0,
+              unit: pick.unit,
+              xp: pick.xp,
+              gold: pick.gold,
+              claimed: false
+            });
+            saveState();
+            notify(`Quick Quest issued: ${pick.title} (+${pick.xp} XP, +${pick.gold} G on completion)`, "levelup");
+            break;
+          }
+          case "toggle-penalty":
+            state.penaltyMode = !state.penaltyMode;
+            saveState();
+            triggerBanner("Penalty Zone", "Survive the Crimson Trial");
+            break;
+          case "add-quest":
+            if (!uiState.newQuestTitle.trim()) return;
+            state.quests.push({
+              id: "q_" + Date.now(),
+              title: uiState.newQuestTitle.trim(),
+              target: Math.max(1, Number(uiState.newQuestTarget) || 50),
+              current: 0,
+              unit: uiState.newQuestUnit || "reps",
+              xp: Math.max(0, Number(uiState.newQuestXp) || 200),
+              gold: Math.max(0, Number(uiState.newQuestGold) || 600),
+              claimed: false
+            });
+            uiState.newQuestTitle = "";
+            saveState();
+            notify("New daily goal registered.");
+            break;
+          case "toggle-dungeon":
+            startOrPauseDungeon();
+            break;
+          case "clear-dungeon":
+            if (!uiState.dungeonRunning) {
+              const hpCost = Math.max(1, Math.round(state.hunter.maxHp * 0.3));
+              if (state.hunter.hp < hpCost) {
+                notify(`Low Health (${hpCost.toLocaleString()} HP / 30% required)! Rest or use a Potion before clearing a Dungeon.`, "danger");
+                return;
+              }
+              state.hunter.hp = Math.max(0, state.hunter.hp - hpCost);
+              state.hunter.fatigue = Math.min(100, (state.hunter.fatigue || 0) + 15);
+            }
+            clearInterval(uiState.dungeonInterval);
+            uiState.dungeonRunning = false;
+            uiState.dungeonSecondsLeft = 0;
+            triggerBanner("Boss Slain", "Instant Dungeon Cleared!");
+            gainRewards(600, 3000, "Instant Dungeon Cleared");
+            break;
+          case "use-item": {
+            const item = state.inventory.find((i) => i.id === id);
+            if (!item) return;
+            if (item.type === "WEAPON") {
+              item.equipped = !item.equipped;
+              saveState();
+              notify(`${item.name} ${item.equipped ? "equipped" : "unequipped"}.`);
+            } else {
+              if (item.name.toLowerCase().includes("mana")) {
+                state.hunter.mp = Math.min(state.hunter.maxMp, state.hunter.mp + 2500);
+                state.hunter.fatigue = Math.max(0, (state.hunter.fatigue || 0) - 25);
+                notify(`Consumed ${item.name}. Restored MP & reduced Fatigue.`, "levelup");
+              } else {
+                state.hunter.hp = state.hunter.maxHp;
+                state.hunter.mp = state.hunter.maxMp;
+                state.hunter.fatigue = 0;
+                notify(`Consumed ${item.name}. Full recovery applied.`, "levelup");
+              }
+              item.qty -= 1;
+              state.inventory = state.inventory.filter((i) => i.qty > 0);
+              saveState();
+            }
+            break;
+          }
+          case "buy-item": {
+            const sItem = state.store.find((s) => s.id === id);
+            if (!sItem) return;
+            if (state.hunter.gold < sItem.cost) {
+              notify("Insufficient Gold in System Wallet.", "danger");
+              return;
+            }
+            state.hunter.gold -= sItem.cost;
+            const existing = state.inventory.find((i) => i.name === sItem.name);
+            if (existing) {
+              existing.qty += 1;
+            } else {
+              state.inventory.push({
+                id: "inv_" + Date.now(),
+                name: sItem.name,
+                type: sItem.type,
+                rarity: sItem.rarity,
+                qty: 1,
+                effect: sItem.effect,
+                equipped: false
+              });
+            }
+            saveState();
+            notify(`Purchased ${sItem.name}. Added to Inventory.`);
+            break;
+          }
+          case "add-store":
+            if (!uiState.newStoreItemName.trim()) return;
+            state.store.push({
+              id: "st_" + Date.now(),
+              name: uiState.newStoreItemName.trim(),
+              type: "REAL_REWARD",
+              rarity: "EPIC",
+              cost: Math.max(1, Number(uiState.newStoreItemCost) || 1500),
+              effect: uiState.newStoreItemEffect.trim() || "Custom Hunter Reward"
+            });
+            uiState.newStoreItemName = "";
+            uiState.newStoreItemEffect = "";
+            saveState();
+            notify("Custom reward added to Store.");
+            break;
+          case "toggle-shadow": {
+            const targetShadow = state.shadows.find((s) => s.id === id);
+            if (!targetShadow) return;
+            const mpCost = Math.max(1, Math.round(state.hunter.maxMp * 0.3));
+            if (!targetShadow.unlocked) {
+              if (state.hunter.mp < mpCost) {
+                notify(`Insufficient Mana (${mpCost.toLocaleString()} MP / 30% required to summon)! Rest, level up, or use a Mana Potion.`, "danger");
+                return;
+              }
+              state.hunter.mp = Math.max(0, state.hunter.mp - mpCost);
+              state.hunter.fatigue = Math.min(100, (state.hunter.fatigue || 0) + 5);
+            }
+            state.shadows = state.shadows.map((s) => (s.id === id ? { ...s, unlocked: !s.unlocked } : s));
+            saveState();
+            triggerBanner("ARISE", "Shadow Extraction Protocol Executed");
+            notify(targetShadow.unlocked ? `${targetShadow.name} returned to shadow.` : `ARISE! Summoned ${targetShadow.name} (-${mpCost.toLocaleString()} MP).`, "arise");
+            break;
+          }
+          case "rest-hunter":
+            state.hunter.hp = Math.min(state.hunter.maxHp, state.hunter.hp + Math.max(25, Math.round(state.hunter.maxHp * 0.3)));
+            state.hunter.mp = Math.min(state.hunter.maxMp, state.hunter.mp + Math.max(5, Math.round(state.hunter.maxMp * 0.3)));
+            state.hunter.fatigue = Math.max(0, (state.hunter.fatigue || 0) - 25);
+            saveState();
+            notify("Rested! Recovered +30% HP/MP and reduced Fatigue by 25%.", "levelup");
+            break;
+          case "create-shadow":
+            if (!uiState.shadowName.trim()) {
+              notify("Enter a Shadow Soldier name before calling ARISE.", "danger");
+              return;
+            }
+            state.shadows.unshift({
+              id: "sh_" + Date.now(),
+              name: uiState.shadowName.trim().toUpperCase(),
+              title: uiState.shadowTitle.trim() || "Shadow Legionnaire",
+              grade: uiState.shadowGrade,
+              unlocked: true,
+              bonus: uiState.shadowBonus.trim() || "+15% All Stats",
+              quote: uiState.shadowQuote.trim() || "I obey the Shadow Monarch.",
+              imageUrl: uiState.shadowImageUrl
+            });
+            const createdName = uiState.shadowName.trim().toUpperCase();
+            uiState.shadowName = "";
+            uiState.shadowTitle = "";
+            uiState.shadowImageUrl = "";
+            saveState();
+            triggerBanner("ARISE", `${createdName} joined the Shadow Legion`);
+            notify(`Extracted ${createdName} into Shadow Army.`, "arise");
+            break;
+          case "set-preset":
+            state.ui.preset = val;
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          case "set-appearance":
+            state.ui.appearance = val;
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          case "toggle-particles":
+            state.ui.particles = !state.ui.particles;
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          case "toggle-sound":
+            state.ui.soundEnabled = !state.ui.soundEnabled;
+            state.ui.hapticsEnabled = state.ui.soundEnabled;
+            saveState();
+            render();
+            break;
+          case "toggle-scanlines":
+            state.ui.scanlines = !state.ui.scanlines;
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          case "toggle-all-windows":
+            state.ui.allWindowsView = !state.ui.allWindowsView;
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          case "set-journal-mode":
+            uiState.journalMode = val;
+            triggerFeedback("click");
+            render();
+            break;
+          case "select-journal":
+            uiState.activeJournalId = id;
+            uiState.drawUndoStack = [];
+            triggerFeedback("click");
+            render();
+            break;
+          case "new-journal": {
+            const newId = "j_" + Date.now();
+            state.journal.unshift({
+              id: newId,
+              title: `Page ${state.journal.length + 1} — Field Notes`,
+              date: new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }),
+              mood: "Focused",
+              paper: "lined",
+              content: "",
+              points: [],
+              drawing: ""
+            });
+            uiState.activeJournalId = newId;
+            uiState.drawUndoStack = [];
+            saveState();
+            notify("New journal page created.");
+            break;
+          }
+          case "del-journal":
+            if (state.journal.length <= 1) return;
+            state.journal = state.journal.filter((j) => j.id !== id);
+            uiState.activeJournalId = state.journal[0].id;
+            uiState.drawUndoStack = [];
+            saveState();
+            notify("Journal page deleted.");
+            break;
+          case "add-jpoint": {
+            if (!uiState.newPointText.trim()) return;
+            const entry = getActiveJournal();
+            entry.points = entry.points || [];
+            entry.points.push({
+              id: "pt_" + Date.now(),
+              text: uiState.newPointText.trim(),
+              type: uiState.newPointType || "check",
+              done: false
+            });
+            uiState.newPointText = "";
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          }
+          case "toggle-jpoint": {
+            const entry = getActiveJournal();
+            entry.points = (entry.points || []).map((p) => (p.id === id ? { ...p, done: !p.done } : p));
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          }
+          case "del-jpoint": {
+            const entry = getActiveJournal();
+            entry.points = (entry.points || []).filter((p) => p.id !== id);
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          }
+          case "set-draw-tool":
+            uiState.drawTool = val;
+            triggerFeedback("click");
+            render();
+            break;
+          case "set-draw-color":
+            uiState.drawColor = val;
+            if (uiState.drawTool === "eraser") uiState.drawTool = "pen";
+            triggerFeedback("click");
+            render();
+            break;
+          case "draw-undo": {
+            const entry = getActiveJournal();
+            if (!uiState.drawUndoStack.length) {
+              notify("Nothing to undo.", "info");
+              return;
+            }
+            entry.drawing = uiState.drawUndoStack.pop();
+            saveState();
+            triggerFeedback("click");
+            render();
+            break;
+          }
+          case "draw-clear": {
+            const entry = getActiveJournal();
+            entry.drawing = "";
+            uiState.drawUndoStack = [];
+            saveState();
+            notify("Drawing canvas cleared.");
+            break;
+          }
+          case "draw-export": {
+            const canvas = document.getElementById("journal-draw-canvas");
+            if (!canvas) return;
+            try {
+              const url = canvas.toDataURL("image/png");
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `journal-sketch-${Date.now()}.png`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              notify("Journal sketch exported as PNG.", "levelup");
+            } catch (err) {
+              notify("Unable to export sketch.", "danger");
+            }
+            break;
+          }
+          case "open-spotlight": uiState.showSpotlight = true; render(); break;
+          case "close-spotlight": uiState.showSpotlight = false; render(); break;
+          case "run-cmd": executeCommand(); break;
+          case "quick-cmd": executeCommand(val); break;
+          case "toggle-control": uiState.showControl = !uiState.showControl; render(); break;
+          case "close-control": uiState.showControl = false; render(); break;
+          case "open-id": uiState.showIdModal = true; render(); break;
+          case "close-id": uiState.showIdModal = false; render(); break;
+          case "save-id":
+            saveState();
+            uiState.showIdModal = false;
+            notify("Hunter profile updated.");
+            break;
+          case "open-google": uiState.showGoogleModal = true; render(); break;
+          case "close-google": uiState.showGoogleModal = false; render(); break;
+          case "cloud-signin":
+            cloudSignInWithGoogle();
+            break;
+          case "cloud-signout":
+            cloudSignOut();
+            break;
+          case "save-fb-config": {
+            try {
+              let raw = uiState.firebaseCfgInput.trim();
+              raw = raw.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+              const parsed = JSON.parse(raw);
+              if (!parsed.apiKey || !parsed.projectId) {
+                notify("Config must include apiKey and projectId.", "danger");
+                return;
+              }
+              localStorage.setItem("SOLO_SYSTEM_FIREBASE_CFG", JSON.stringify(parsed));
+              initFirebase();
+              notify("Firebase Cloud Database connected! Click Sign in with Google.", "levelup");
+              render();
+            } catch (err) {
+              notify("Invalid Firebase config format. Paste the JSON object inside { ... }.", "danger");
+            }
+            break;
+          }
+          case "bind-vault":
+            if (!uiState.gEmail.trim() || !uiState.gEmail.includes("@")) {
+              notify("Enter a valid Google Email (@gmail.com or Workspace).", "danger");
+              return;
+            }
+            state.hunter.name = uiState.gName.trim() ? uiState.gName.trim().toUpperCase() : state.hunter.name;
+            state.googleVault = {
+              bound: true,
+              email: uiState.gEmail.trim().toLowerCase(),
+              displayName: uiState.gName.trim() || state.hunter.name,
+              vaultPin: uiState.gPin,
+              lastSynced: new Date().toLocaleTimeString()
+            };
+            saveState();
+            uiState.showGoogleModal = false;
+            notify(`Bound privately to ${state.googleVault.email}.`, "levelup");
+            break;
+          case "restore-vault":
+            if (!uiState.gEmail.trim()) return;
+            try {
+              const saved = localStorage.getItem("SOLO_GVAULT_" + uiState.gEmail.trim().toLowerCase());
+              if (!saved) {
+                notify("No saved vault snapshot found for that email on this device.", "danger");
+                return;
+              }
+              state = JSON.parse(saved);
+              saveState();
+              uiState.showGoogleModal = false;
+              notify(`Restored Hunter Data from ${uiState.gEmail.trim()}.`, "levelup");
+            } catch (err) {
+              notify("Failed to restore vault snapshot.", "danger");
+            }
+            break;
+          case "reset-progress":
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            notify("All progress reset to Level 1 (0 XP, 0 Gold, 0 Shadows).", "info");
+            break;
+          case "close-toast":
+            uiState.toast = null;
+            render();
+            break;
+        }
+      });
+
+      // Input binding without losing focus
+      rootEl.addEventListener("input", (e) => {
+        const el = e.target;
+        if (el.dataset.bind) {
+          uiState[el.dataset.bind] = el.value;
+          if (el.dataset.bind === "journalSearch") {
+            const pos = el.selectionStart || el.value.length;
+            render();
+            const sInp = document.getElementById("journal-search-input");
+            if (sInp) { sInp.focus(); sInp.setSelectionRange(pos, pos); }
+          }
+        } else if (el.dataset.hunter) {
+          state.hunter[el.dataset.hunter] = el.value;
+        } else if (el.dataset.journal) {
+          const entry = getActiveJournal();
+          entry[el.dataset.journal] = el.value;
+          saveState();
+        } else if (el.dataset.range === "glassBlur") {
+          state.ui.glassBlur = Number(el.value);
+          saveState();
+          render();
+        } else if (el.dataset.range === "drawSize") {
+          uiState.drawSize = Number(el.value);
+        }
+      });
+
+      rootEl.addEventListener("change", (e) => {
+        const el = e.target;
+        if (el.dataset.select) {
+          const k = el.dataset.select;
+          if (k === "dungeonMinutes") {
+            uiState.dungeonMinutes = Number(el.value);
+          } else if (k === "shadowGrade") {
+            uiState.shadowGrade = el.value;
+          } else if (k === "journalMood") {
+            getActiveJournal().mood = el.value;
+            saveState();
+          } else if (k === "journalPaper") {
+            getActiveJournal().paper = el.value;
+            saveState();
+          } else if (k === "newPointType") {
+            uiState.newPointType = el.value;
+          } else {
+            state.ui[k] = el.value;
+            saveState();
+          }
+          render();
+        } else if (el.dataset.upload) {
+          const file = el.files && el.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (el.dataset.upload === "hunter") {
+              state.hunter.avatarUrl = reader.result;
+              saveState();
+              notify("Hunter ID portrait updated.");
+            } else if (el.dataset.upload === "shadow") {
+              uiState.shadowImageUrl = reader.result;
+              notify("Shadow portrait ready.");
+            }
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      rootEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.id === "spotlight-input") {
+          executeCommand();
+        } else if (e.key === "Enter" && e.target.id === "journal-point-input") {
+          e.preventDefault();
+          if (uiState.newPointText.trim()) {
+            const entry = getActiveJournal();
+            entry.points = entry.points || [];
+            entry.points.push({
+              id: "pt_" + Date.now(),
+              text: uiState.newPointText.trim(),
+              type: uiState.newPointType || "check",
+              done: false
+            });
+            uiState.newPointText = "";
+            saveState();
+            triggerFeedback("click");
+            render();
+          }
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          uiState.showSpotlight = !uiState.showSpotlight;
+          render();
+        } else if (e.key === "Escape") {
+          uiState.showSpotlight = false;
+          uiState.showControl = false;
+          render();
+        }
+      });
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        uiState.deferredInstallPrompt = e;
+      });
+
+      render();
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
