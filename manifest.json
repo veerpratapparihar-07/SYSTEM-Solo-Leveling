@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "THE SYSTEM \u2014 Solo Leveling iOS Liquid Glass",
+  "short_name": "THE SYSTEM",
+  "description": "Apple Liquid Glass Solo Leveling HUD, Daily Quests, Shadow Army & Physical Journal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": [
+    {
+      "src": "./the-system-dark-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./the-system-dark-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
